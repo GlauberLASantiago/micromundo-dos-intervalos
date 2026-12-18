@@ -1,6 +1,6 @@
 # 🐢 Tartaruga Musical — Micromundo dos Intervalos
 
-**Um ambiente para explorar, criar e compreender melodias por meio de intervalos musicais.**
+**Crie melodias por intervalos ou conduza a tartaruga pela partitura em 210 desafios de leitura.**
 
 [Acesse o aplicativo](https://glauberlasantiago.github.io/micromundo-dos-intervalos/)
 
@@ -8,11 +8,13 @@
 
 O Tartaruga Musical é um recurso educacional para o ensino e a aprendizagem de música por meio da experimentação e da criação melódica. Inspirado nos micromundos de Seymour Papert e na linguagem LOGO, permite construir sequências musicais com comandos de intervalos.
 
-Uma tartaruga percorre o caminho entre as notas enquanto o aplicativo reproduz a melodia. O estudante pode relacionar comandos, alturas sonoras, contornos visuais e ritmo, modificar suas escolhas e comparar os resultados.
+Na **Criação livre**, a tartaruga percorre um gráfico de altura e tempo. No **Desafio de leitura**, ela se move sobre as notas de uma partitura em clave de sol. Os dois modos usam os mesmos comandos de intervalo e compartilham o instrumento escolhido. A partitura aparece apenas no desafio.
 
 ## Como utilizar
 
-O aplicativo funciona em navegadores modernos, em computadores e dispositivos móveis. Acesse o link acima ou abra o arquivo `index.html` no navegador.
+Em um computador ou celular, [abra o aplicativo](https://glauberlasantiago.github.io/micromundo-dos-intervalos/) e escolha um modo. Para uso local, baixe e extraia o projeto completo e abra `index.html`, mantendo os arquivos de apoio nas respectivas pastas. O primeiro carregamento de cada instrumento requer internet.
+
+### Criação livre
 
 1. Escolha uma música de demonstração, um contorno ou uma nota inicial para criar sua própria melodia.
 2. Na caixa **Escreva os intervalos**, digite os comandos separados por espaços.
@@ -21,7 +23,19 @@ O aplicativo funciona em navegadores modernos, em computadores e dispositivos m�
 5. Experimente outro ritmo, ajuste o andamento e a reverberação ou selecione uma missão musical.
 6. Para registrar a atividade, preencha o nome do aluno abaixo da caixa de intervalos e gere o relatório em PDF.
 
-A reprodução usa a Web Audio API e pode exigir uma interação inicial para habilitar o áudio no navegador.
+### Desafio de leitura
+
+A coleção **Pílulas de Leitura Musical — Clave de sol** tem três séries de 70 trechos. A sequência de **Próxima** é A1 a A70, B1 a B70 e C1 a C70. Os seletores **Série** e **Trecho** permitem ir direto a qualquer dia.
+
+1. Ouça a nota inicial. A tartaruga já começa nela. Leia o intervalo até o próximo ataque.
+2. Digite um código e confirme com **espaço** ou **Enter**. Considere a direção, a distância entre os nomes das notas, a armadura e os acidentes.
+3. Um acerto faz a tartaruga avançar e marca o percurso na partitura. Um erro mantém a última posição correta e seleciona o comando para substituição. Corrija-o e confirme de novo.
+4. Use **Tocar meu percurso** para escutar a parte já resolvida com o ritmo da partitura. A reprodução inclui a duração completa da última nota alcançada. Em telas estreitas, deslize a pauta horizontalmente.
+5. **Recomeçar** limpa a resposta da pílula. Trocar de trecho também inicia uma resposta nova. Alternar os modos preserva o trabalho de cada um enquanto a página estiver aberta. Recarregar a página reinicia a sessão.
+
+As pausas e as pequenas notas de ornamento não exigem comandos. Uma nota ligada por prolongamento continua o som anterior e a tartaruga atravessa a ligadura automaticamente. Para um novo ataque na mesma nota, use `1j`.
+
+O percurso segue as durações do MusicXML, com semínima a 120 BPM, independentemente dos controles de ritmo e andamento da criação livre. A reprodução respeita pausas, pontos de aumento, quiálteras e ligaduras. Nos nove trechos marcados com *swing*, o primeiro tempo de cada par de colcheias ocupa dois terços do pulso. As pequenas notas de ornamento não têm duração definida nos arquivos. Elas usam até um terço do tempo da nota principal, mantendo o próximo ataque no lugar.
 
 ## Comandos de intervalos
 
@@ -67,7 +81,7 @@ O seletor de demonstrações inclui **Montanhas, Vale entre montanhas, Ilha, Pr�
 
 Há contornos diatônicos em Dó maior e contornos cromáticos. As silhuetas são amostradas e convertidas em alturas. Amostras consecutivas na mesma altura são reunidas em uma única nota mais longa, preservando a largura do trecho. O ritmo escolhido ajusta essas durações.
 
-## Ritmos, andamento e som
+## Ritmos e andamento na criação livre
 
 Há **30 padrões rítmicos gerais**, além dos seguintes espaçamentos:
 
@@ -80,7 +94,15 @@ Há **30 padrões rítmicos gerais**, além dos seguintes espaçamentos:
 
 A mudança de ritmo altera os tempos e preserva as notas, os comandos e a nota inicial. Nos contornos, as durações também consideram a largura dos trechos agrupados. O painel de ritmo pode ser expandido para consultar os espaçamentos em pulsos.
 
-O andamento é ajustável entre **40 e 220 BPM**. O som utiliza síntese FM com dois operadores senoidais e envelopes. A **reverberação** varia de 0% a 100%, começa em 25% e pode ser ajustada durante a reprodução.
+O andamento é ajustável entre **40 e 220 BPM**. A **reverberação** varia de 0% a 100%, começa em 25% e pode ser ajustada durante a reprodução.
+
+## Instrumentos e som
+
+Escolha um dos **128 programas General MIDI** em **Instrumento**. O padrão é o piano de cauda. Para estudar alturas, experimente também flauta, clarinete ou violino. Os programas de efeitos sonoros podem dificultar a identificação da altura.
+
+O aplicativo usa amostras MP3 do [FluidR3_GM](https://github.com/gleitz/midi-js-soundfonts) pela Web Audio API. Só baixa o arquivo do instrumento selecionado ou tocado e só decodifica as notas necessárias. Ao trocar durante uma melodia, o novo som entra nas próximas notas depois do carregamento. Um timbre usado recentemente pode ser reaproveitado da memória.
+
+Se o áudio falhar, confira a conexão e pressione o botão de reprodução de novo. Se uma troca falhar, o seletor retorna ao timbre anterior. A síntese FM foi removida. O aviso de erro é um ruído curto gerado separadamente. A leitura e a edição continuam disponíveis mesmo sem áudio.
 
 ## Missões musicais
 
@@ -104,7 +126,7 @@ Também estão disponíveis:
 
 ### Restrição pela armadura de clave
 
-A restrição é opcional e independente das novas missões. Alguns acordes exigem alterações fora da armadura escolhida. Com a restrição ativada, a grafia deve corresponder à coleção diatônica: uma nota enarmônica escrita de outra forma não é aceita.
+Nas missões de exploração, contagem e retorno, **Começar novo desafio** ativa a restrição pela armadura. Nas missões de escalas e acordes, esse botão desativa a restrição e preserva a nota inicial. Alguns acordes exigem alterações fora da armadura escolhida. Com a restrição ativada, a grafia deve corresponder à coleção diatônica. Uma nota enarmônica escrita de outra forma não é aceita.
 
 Comandos completos são validados imediatamente; prefixos ainda em edição aguardam sua conclusão. Com a restrição ativada, comandos inválidos digitados ou colados são removidos, e os demais são reavaliados. O aplicativo mostra o erro e emite um aviso sonoro uma vez por tentativa recusada.
 
@@ -112,7 +134,7 @@ Alterar a armadura ou a nota inicial revalida o texto existente, permitindo corr
 
 ## Relatório em PDF
 
-Abaixo da caixa de intervalos estão **Nome do aluno** e **Gerar relatório em PDF**. Preencha o nome, clique no botão e selecione **Salvar como PDF** na janela de impressão do navegador.
+Na **Criação livre**, abaixo da caixa de intervalos, preencha **Nome do aluno**, clique em **Gerar relatório em PDF** e selecione **Salvar como PDF** na janela de impressão do navegador. O relatório não inclui os comandos nem o progresso nas pílulas.
 
 O relatório contém apenas:
 
@@ -126,9 +148,18 @@ O relatório contém apenas:
 
 O layout é preparado para uma página A4, com o rodapé na parte inferior. O relatório é montado no navegador, sem enviar o nome do aluno a um servidor.
 
+## Tutorial pedagógico
+
+Uma atividade em dupla para aproximar leitura e composição está disponível em **Tutorial pedagógico**, abaixo das áreas de trabalho dos dois modos.
+
+1. Na série A, dia 1, cante as três primeiras notas, **Mi4 – Mi4 – Sol4**. Confirme `1j` e depois `a3me`. Use **Tocar meu percurso** e confira se cada Mi dura um pulso e o Sol dura dois. Peça à dupla que antecipe a nota seguinte antes de digitar.
+2. Em **Criação livre**, desligue a restrição pela armadura, escolha **Mi4** e substitua a demonstração por `1j a3me`. Troque o segundo intervalo por `a3ma`. Como explicar o Sol♯4?
+3. Mantenha os intervalos e altere somente o timbre. Depois, experimente outro ritmo. Conversem sobre o que mudou e o que permaneceu.
+4. Peça a cada dupla que crie um final e explique uma revisão. Para acompanhar a leitura, registre separadamente a série, o dia e o raciocínio usado para corrigir um intervalo.
+
 ## Fundamentação pedagógica
 
-Abaixo da caixa de intervalos há um acordeão **Fundamentação pedagógica**, inicialmente fechado, com o texto completo sobre a proposta educativa do aplicativo.
+O painel **Fundamentação pedagógica** está disponível nos dois modos. Na criação, o estudante escolhe relações entre alturas e observa o que produziu. Na leitura, parte da notação, antecipa o som e testa as relações que identificou. Levar um motivo da partitura para a criação e propor outro final conecta as duas experiências.
 
 O ambiente inspira-se no construcionismo de Seymour Papert: o estudante constrói um objeto musical, escuta e observa seus resultados, modifica os comandos e investiga relações. O erro pode apoiar a reflexão sobre intervalos, notas e regras musicais.
 
@@ -136,22 +167,51 @@ O aplicativo pode apoiar atividades de percepção, teoria musical, criação me
 
 ## Desenvolvimento e verificação
 
-O aplicativo é uma página HTML com CSS e JavaScript incorporados, sem etapa de compilação. Os arquivos MusicXML são referências das cantigas; não precisam ser carregados pelo navegador para executar o app.
+O aplicativo é estático e dispensa compilação. Para publicá-lo, mantenha a estrutura do repositório.
+
+| Arquivo | Função |
+| --- | --- |
+| `index.html` | Interface, criação livre, cálculo musical, reprodução, relatório e textos pedagógicos |
+| `soundfont.js` | Classe `SoundFontEngine`, amostras, vozes e cache |
+| `instruments.js` | Nomes de arquivo e rótulos em português dos 128 programas, agrupados por família |
+| `reading.js` | Navegação, comparação de intervalos e animação na partitura |
+| `trechos-musicais/banco.js` | Posições, alturas, grafias, ligaduras e tempos das 210 pílulas |
+| `tools/ritmos.py` | Extração e conferência do ritmo dos 70 arquivos MusicXML |
+| `trechos-musicais/partituras/` e `tartaruga.png` | Imagens da edição impressa e da tartaruga |
+
+Os dois MusicXML da raiz e os arquivos `trechos-musicais/01.mxl` a `70.mxl` são referências para conferência. O navegador exibe a imagem de cada trecho selecionado. A pílula **B65**, no compasso 11, segue a edição impressa, em que o segundo Sol3 prolonga o primeiro. O arquivo MusicXML original registra Sol♯3 no segundo ponto e foi mantido intacto.
+
+### Integração de áudio
+
+O seletor chama `soundFont.setInstrument('flute')`, por exemplo. Para usar outro programa no código, passe o identificador do [catálogo do FluidR3_GM](https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/names.json), como `violin` ou `clarinet`. Para incluir um timbre adicional disponibilizado pelo banco, adicione o par de identificador e rótulo à família correspondente em `instruments.js`, mantendo a ordem dos programas.
+
+- `loadInstrument(nome)` lê o arquivo `<nome>-mp3.js` como dados, sem executar código remoto.
+- `ensureNote(midi)` decodifica uma altura. `preloadNotes(lista)` prepara as notas distintas antes da reprodução. O cache em memória mantém até quatro arquivos de instrumento e 96 amostras decodificadas.
+- `playNote(midi, segundos, volume)` cria uma voz independente com ataque e liberação. `stopNote(voz)`, `stopAll()` e `setVolume(valor)` controlam a reprodução. O volume varia de 0 a 1. Inicie o áudio em resposta a uma interação do usuário.
+
+### Testes
 
 Com Node.js instalado, execute:
 
 ```sh
 node tests/challenges.cjs
-node tests/fm.cjs
+node tests/soundfont.cjs
+node tests/reading.cjs
 node tests/songs.cjs
 node tests/contours.cjs
 node tests/spacing.cjs
 node tests/missions-report.cjs
 ```
 
-Os testes verificam comandos, validação, missões, durações originais das músicas, contornos, espaçamentos, configuração do áudio e conteúdo do relatório em um ambiente simulado. A reprodução audível, o diálogo de impressão e a aparência final do PDF precisam ser conferidos no navegador.
+Com Python 3.9 ou superior, `python tools/ritmos.py` confere as 4.118 figuras com altura, as pausas e as durações a partir dos arquivos MusicXML, incluindo a exceção documentada de B65. Para regenerar os tempos após alterar as fontes, execute `python tools/ritmos.py --atualizar`. Cada semínima vale 24 unidades. Os tempos de início incluem as pausas escritas e descartam preenchimentos invisíveis do editor. O relógio da Web Audio API guia tanto a reprodução quanto a posição da tartaruga.
+
+Os testes Node verificam os 3.694 intervalos das pílulas, a navegação, a criação, o relatório e o áudio em ambiente simulado. No navegador, confira a reprodução, a troca de instrumento, o percurso nas duas pautas, a impressão e a aparência em telas estreitas.
 
 ## Créditos
+
+**Pílulas de Leitura Musical — Clave de sol** de Glauber Santiago, com editoração de Larissa Amurov Korsokovas, SEaD/UFSCar, 2015.
+
+**Som** do banco FluidR3_GM, disponibilizado pelo projeto [MIDI.js Soundfonts](https://github.com/gleitz/midi-js-soundfonts) sob [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 **Desenvolvimento:** Professor Dr. Glauber Santiago — Departamento de Artes e Comunicação (DAC/UFSCar).
 

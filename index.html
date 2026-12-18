@@ -61,14 +61,358 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 .title-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.title-fx{font-variant-numeric:tabular-nums}</style>    <meta property="og:image" content="https://glauberlasantiago.github.io/micromundo-dos-intervalos/capa-compartilhamento.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="🐢 Tartaruga Musical🐢 TartTGFBAQWLPWQSO">
+    <meta property="og:image:alt" content="Tartaruga Musical — Micromundo dos intervalos">
     <meta name="twitter:card" content="summary_large_image">
-</head><body><header><h1 id="appTitle">🐢 Tartaruga Musical</h1><p class="app-subtitle">Micromundo dos intervalos</p><p>Escolha a nota inicial, escreva uma sequência de intervalos ascendentes ou descendentes e descubra a melodia. Escolha um espaçamento para mudar o ritmo sem alterar as notas.</p></header><main><section class="card"><h2>1. Defina o ponto de partida</h2><div class="field"><label for="song">Música de demonstração</label><select id="song"><option value="" disabled>Melodia personalizada</option><option value="marcha">Marcha Soldado</option><option value="cravo">O Cravo Brigou com a Rosa</option><option value="ode">Ode à Alegria</option></select><div class="hint" id="contourInfo" hidden></div></div><div class="two"><div class="field"><label for="start">Nota inicial</label><select id="start"></select></div><div class="field"><label for="tempo">Andamento (BPM)</label><input id="tempo" type="number" min="40" max="220" value="108"></div></div><div class="field"><label for="rhythm">Ritmo pronto</label><select id="rhythm"></select><div class="hint">Escolha um padrão rítmico ou um espaçamento entre as notas. A nota inicial e os intervalos escritos são preservados.</div></div><div class="challengebox"><h2>🎯 Missões musicais</h2><label><input type="checkbox" id="challengeOn"> Ativar restrição pela armadura de clave</label><div class="mission-fields"><div class="field"><label for="keySig">Armadura / tonalidade</label><select id="keySig"></select></div><div class="field"><label for="challengeType">Missão</label><select id="challengeType"><option value="free">Exploração: somente notas diatônicas</option><option value="four">Construir 4 notas diatônicas</option><option value="eight">Construir 8 notas diatônicas</option><option value="return">Criar 8 notas e retornar à inicial</option><option value="majorUp">Escala maior ascendente</option><option value="majorDown">Escala maior descendente</option><option value="minorUp">Menor natural ascendente</option><option value="minorDown">Menor natural descendente</option><option value="maj7">X7M ou Xmaj7</option><option value="dom7">X7</option><option value="min7">Xm7</option><option value="halfDim">Xm7(b5)</option><option value="dim7">Xdim7</option><option value="minMaj7">Xm(7M) ou Xm(maj7)</option><option value="six">X6</option></select><div class="hint">X representa a nota inicial escolhida. Nas missões de acordes, escreva as notas em ordem ascendente. As escalas incluem a oitava final.</div></div></div><p id="keyInfo">Ative para explorar apenas notas pertencentes à armadura.</p><div class="challenge-feedback" id="challengeFeedback" aria-live="polite"></div><button class="soft" id="newChallenge" type="button">✦ Começar novo desafio</button></div><h2>2. Escreva os intervalos</h2><div class="field"><label for="code">Digite os intervalos separados por espaços; o texto continua visualmente na linha seguinte</label><textarea id="code" rows="5" wrap="soft" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Sequência de intervalos separados por espaços">1j d3me d3ma 1j a3ma a3me 1j 1j d3me d2ma a2ma a2me 1j 1j d3me a4j 1j a2ma d2ma d2ma d2me d2ma d2ma</textarea><div class="hint"><span id="demoContext"></span><code>1j</code> repete a mesma nota. Os atalhos <code>u</code> e <code>=</code> são convertidos para <code>1j</code>. Ao completar um comando, a sequência é atualizada automaticamente. Espaço ou Enter finaliza o comando em edição.</div></div><div class="buttons"><button id="play" class="primary">▶ Tocar melodia</button><button id="step" class="soft">⏭ Próxima nota</button><button id="stop" class="neutral">■ Parar</button><div class="reverb-control"><label for="reverb">Reverberação <output id="reverbValue" for="reverb">25%</output></label><input id="reverb" type="range" min="0" max="100" step="1" value="25" aria-label="Intensidade da reverberação"></div><button id="reset" class="neutral">↺ Reiniciar</button></div><div class="report-controls"><div class="field"><label for="studentName">Nome do aluno</label><input id="studentName" type="text" maxlength="160" autocomplete="name" placeholder="Digite o nome para o relatório"></div><button id="reportPdf" class="soft" type="button">Gerar relatório em PDF</button><div class="hint">Na janela de impressão, escolha Salvar como PDF.</div></div><div class="help"><h2>Vocabulário</h2><p><code>1j</code> primeira justa: repete a nota. Também aceita <code>u</code> e <code>=</code>, exibidos como <code>1j</code>.</p><p><code>a</code> ascendente · <code>d</code> descendente</p><p><code>2ma</code> segunda maior (2 semitons) · <code>2me</code> segunda menor (1 semitom)</p><p>A primeira aumentada também é aceita: <code>a1aum</code> (Dó → Dó♯) e <code>d1aum</code> (Dó → Dó♭). São aceitos intervalos simples e compostos: <code>a9ma</code>, <code>d10me</code>, <code>a11aum</code>, <code>a13ma</code>, <code>a15j</code> etc. Qualidades: <code>ma</code> (maior), <code>me</code> (menor), <code>j</code> (justo), <code>aum</code> (aumentado) e <code>dim</code> (diminuto).</p><p>Exemplo descendente: <code>d3me</code> = terça menor para baixo.</p></div><div class="example" id="investigation"><b>Investigação:</b> construa uma melodia, altere um intervalo e escute o resultado. Depois escolha outro ritmo e compare as duas versões.</div></section><section class="card viewport"><div class="topline"><span class="pill" id="badge">Pronto</span><span class="status" id="status">A nota inicial também é tocada.</span></div><canvas class="chart" id="chart" width="900" height="430" aria-label="Gráfico de alturas por tempo"></canvas><div class="rhythm"><div class="rhythmTitle" id="rhythmTitle">Ritmo</div><div class="rhythmCells" id="rhythmCells"></div><div class="hint">Cada célula indica o espaçamento de uma nota em pulsos. Fibonacci repete o ciclo 1, 1, 2, 3, 5, 8, 13, 21, dividido por 8. O exemplo aleatório é sempre o mesmo. Pausas iniciais e finais indicadas são executadas uma vez na reprodução completa.</div></div><div class="notes" id="notes" aria-live="polite"></div></section><details class="card pedagogy" id="pedagogy"><summary>Fundamentação pedagógica</summary><div class="pedagogy-content"><h2>Tartaruga Musical: um micromundo para explorar e criar música</h2><h3>Um ambiente para experimentar, descobrir e construir conhecimentos musicais</h3><p>O <strong>Tartaruga Musical — Micromundo dos Intervalos</strong> é um aplicativo educacional que permite explorar conceitos musicais por meio da experimentação e da criação de melodias. Sua proposta é oferecer ao estudante um pequeno universo musical no qual ele pode realizar operações, observar e ouvir seus resultados, modificar suas escolhas e descobrir relações entre notas, intervalos, ritmos e estruturas musicais.</p><p>O aplicativo foi inspirado nas ideias do educador e matemático <strong>Seymour Papert (1928–2016)</strong>, especialmente em sua concepção de <em>micromundos</em> e nas experiências desenvolvidas com a linguagem de programação LOGO, conhecida pela utilização de uma tartaruga que se movimenta a partir de comandos fornecidos pelo usuário.</p><p>Na experiência original da tartaruga LOGO, a criança pode explorar conceitos geométricos fazendo a tartaruga avançar, girar e desenhar trajetórias. No Tartaruga Musical, a ideia foi adaptada ao universo da música: a tartaruga percorre um espaço gráfico no qual os movimentos representam relações entre alturas sonoras, enquanto os comandos digitados pelo estudante determinam os intervalos de uma melodia.</p><h3>Como funciona o aplicativo?</h3><p>O funcionamento parte de uma ideia simples: o estudante escolhe uma nota inicial e, a partir dela, constrói uma sequência musical utilizando comandos que indicam intervalos ascendentes ou descendentes.</p><p>Por exemplo, começando pela nota Dó, a sequência de comandos:</p><p><code>a2ma a2ma a2me</code></p><p>Produz as notas:</p><p><strong>Dó – Ré – Mi – Fá</strong></p><p>Cada comando representa uma operação musical. <code>a2ma</code>, por exemplo, significa subir uma segunda maior. O aplicativo calcula a nota resultante, apresenta sua representação gráfica e reproduz o som correspondente.</p><p>O estudante pode continuar acrescentando intervalos, modificar os comandos anteriores e experimentar diferentes possibilidades. Os intervalos não são apresentados apenas como conceitos teóricos a memorizar, mas como relações que podem ser manipuladas e investigadas.</p><p>Uma tartaruga animada percorre o caminho entre as notas, tornando visível o contorno melódico. O aplicativo também preserva a grafia enarmônica, distinguindo, por exemplo, Ré sustenido de Mi bemol, mesmo que as duas notas produzam a mesma frequência no sistema temperado utilizado.</p><p>O ambiente oferece diferentes padrões rítmicos, permitindo que uma mesma sequência de alturas seja experimentada com organizações temporais distintas. Dessa forma, o estudante pode investigar como o ritmo interfere na percepção de uma melodia, mesmo quando suas notas permanecem inalteradas.</p><h3>Diferentes possibilidades de exploração</h3><p>O aplicativo oferece melodias conhecidas, como <em>Marcha Soldado</em>, <em>O Cravo Brigou com a Rosa</em> e o tema <em>Ode à Alegria</em>, da Nona Sinfonia de Beethoven. Esses exemplos podem ser utilizados como ponto de partida para observar sua organização intervalar e experimentar transformações.</p><p>Também foram incorporados exemplos baseados em contornos gráficos de paisagens e objetos, como montanhas, dunas, uma ilha, uma ponte, prédios, um castelo e um veleiro. Essas representações permitem investigar as relações entre formas visuais e movimentos melódicos, transformando desenhos em sequências musicais que podem ser ouvidas e modificadas.</p><p>Outra possibilidade é a realização de <strong>missões musicais</strong>. O estudante pode, por exemplo, receber o desafio de construir uma melodia com determinado número de notas, retornar à nota inicial, elaborar uma escala ou construir acordes com diferentes estruturas.</p><p>Há ainda a possibilidade de ativar restrições relacionadas às armaduras de clave. Nesse caso, o ambiente verifica se as notas produzidas pertencem à coleção diatônica selecionada. Quando uma operação não atende às condições estabelecidas, o aplicativo apresenta uma indicação visual e um sinal sonoro de erro.</p><p>O estudante pode então reconsiderar suas escolhas e experimentar outras soluções.</p><p>Ao final da atividade, é possível gerar um relatório em PDF contendo informações sobre a atividade e uma representação gráfica da melodia construída. Esse registro pode apoiar o acompanhamento e a discussão das produções dos estudantes.</p><h3>Por que chamar esse ambiente de micromundo?</h3><p>O conceito de <strong>micromundo</strong> está associado à obra de Seymour Papert, especialmente ao livro <em>Mindstorms: Children, Computers, and Powerful Ideas</em> (1980).</p><p>De maneira simplificada, um micromundo pode ser compreendido como um ambiente que apresenta um universo delimitado de objetos, relações e regras, permitindo que o aprendiz explore seu funcionamento por meio de ações e experimentações.</p><p>Em vez de apresentar o conhecimento exclusivamente por explicações e demonstrações, o micromundo cria condições para que determinadas relações possam ser experimentadas diretamente.</p><p>Na geometria da tartaruga LOGO, por exemplo, conceitos como distância, direção e ângulo podem ser investigados por meio dos movimentos programados pelo estudante. Ao modificar um comando, ele observa como a trajetória se transforma e pode formular novas hipóteses sobre o comportamento das figuras.</p><p>No Tartaruga Musical, procuramos aplicar essa mesma concepção às relações entre alturas sonoras. O estudante dispõe de um conjunto de operações musicais e pode utilizá-las para construir melodias, experimentar transformações, comparar resultados e investigar regularidades.</p><p>O ambiente apresenta características importantes de um micromundo: um domínio conceitual delimitado, regras internas de funcionamento, objetos manipuláveis, possibilidades de exploração e respostas perceptíveis às ações realizadas.</p><p>A intenção é que conceitos musicais abstratos possam ser experimentados por meio da articulação entre comandos, representações visuais e experiências auditivas.</p><h3>Qual é a relação com o construcionismo?</h3><p>Papert desenvolveu a perspectiva educacional conhecida como <strong>construcionismo</strong>, relacionada ao construtivismo de Jean Piaget, mas com particular atenção ao papel da construção de objetos significativos nos processos de aprendizagem.</p><p>Nessa perspectiva, aprender não significa apenas receber informações ou reproduzir procedimentos apresentados pelo professor. A construção de algo — como um programa, um desenho, um modelo ou uma produção musical — pode oferecer oportunidades para pensar, experimentar, enfrentar problemas e reorganizar conhecimentos.</p><p>No Tartaruga Musical, o estudante constrói melodias por meio de operações intervalares. Cada sequência produzida pode funcionar como um objeto de investigação: é possível escutá-la, examiná-la, modificá-la e compará-la com outras construções.</p><p>A relação entre ação e resultado é especialmente importante. Quando um intervalo é alterado, o estudante pode observar imediatamente a consequência dessa decisão na representação gráfica e na sonoridade da melodia.</p><p>O erro também pode adquirir uma função pedagógica. Em vez de ser considerado apenas um resultado indesejado, pode tornar-se um ponto de partida para investigar por que determinada sequência não produziu o resultado esperado e quais transformações seriam necessárias para alcançar outro objetivo.</p><p>É importante observar, entretanto, que a simples utilização de um micromundo não garante uma aprendizagem construcionista. O modo como as atividades são propostas, as perguntas formuladas, os conhecimentos prévios dos estudantes e as oportunidades de exploração e reflexão também influenciam a experiência educativa.</p><h3>Como utilizar pedagogicamente?</h3><p>O Tartaruga Musical pode ser utilizado em atividades de teoria musical, percepção, criação melódica, composição e formação de professores.</p><p>O docente pode propor desafios específicos, mas também permitir que os estudantes desenvolvam suas próprias investigações.</p><p>Por exemplo, em vez de solicitar apenas a identificação de uma terça maior, o professor pode convidar os estudantes a construir melodias utilizando terças, comparar seus resultados e investigar as diferenças entre intervalos maiores e menores.</p><p>Em outra atividade, pode solicitar a criação de duas melodias com os mesmos intervalos, mas ritmos diferentes, incentivando a discussão sobre as transformações perceptivas produzidas pela organização temporal.</p><p>Também é possível propor a construção de melodias a partir de contornos visuais, investigar as características intervalares de canções conhecidas ou experimentar diferentes caminhos para retornar à nota inicial.</p><p>Nessas situações, o aplicativo deixa de funcionar apenas como um recurso para demonstrar conceitos e passa a constituir um espaço de experimentação musical.</p><p>O papel do professor é especialmente relevante na proposição de problemas, na orientação das investigações e na criação de oportunidades para que os estudantes compartilhem, discutam e sistematizem suas descobertas.</p><h3>Uma proposta em desenvolvimento</h3><p>O Tartaruga Musical é um protótipo educacional que integra iniciativas de desenvolvimento e investigação de recursos para o ensino e a aprendizagem de música mediados por tecnologias digitais.</p><p>Seu propósito não é substituir a prática instrumental, vocal, a escuta musical ou outras experiências fundamentais da educação musical, mas acrescentar uma possibilidade de exploração e construção de conhecimentos.</p><p>A proposta também pode ser entendida como um convite à reflexão sobre as tecnologias educacionais: mais do que utilizar computadores para apresentar conteúdos ou corrigir respostas, podemos desenvolver ambientes nos quais os estudantes tenham oportunidades de agir sobre os próprios objetos de conhecimento.</p><p><strong>A ideia central do Tartaruga Musical é simples: aprender música não apenas recebendo explicações sobre suas estruturas, mas também construindo, ouvindo, observando, transformando e investigando relações musicais.</strong></p><hr><p><strong>Desenvolvimento:</strong> Professor Dr. Glauber Santiago — Departamento de Artes e Comunicação (DAC/UFSCar).</p><p><strong>Apoio:</strong> <a href="https://grupohorizonte.ufscar.br/" target="_blank" rel="noopener noreferrer">Grupo de Pesquisa Horizonte</a>  <br><strong>Website:</strong> <a href="https://servidores.ufscar.br/glauber/" target="_blank" rel="noopener noreferrer">https://servidores.ufscar.br/glauber/</a></p><p><strong>Acesse o aplicativo:</strong> <a href="https://glauberlasantiago.github.io/micromundo-dos-intervalos/" target="_blank" rel="noopener noreferrer">https://glauberlasantiago.github.io/micromundo-dos-intervalos/</a></p></div></details></main><footer><div class="footer-inner">Desenvolvido pelo <strong>professor Dr. Glauber Santiago</strong> — DAC/UFSCar<br>Apoio: <a href="https://grupohorizonte.ufscar.br/" target="_blank" rel="noopener noreferrer">Grupo de Pesquisa Horizonte ↗</a> • <a href="https://servidores.ufscar.br/glauber/" target="_blank" rel="noopener noreferrer">🌐 Website do Docente ↗</a><br><small>Micromundo inspirado em Seymour Papert e na linguagem LOGO. Grafia musical preservada por graus diatônicos e alterações; reprodução em temperamento igual.</small></div></footer><script>
+<meta name="description" content="Crie melodias com intervalos e conduza a tartaruga pela partitura em 210 desafios de leitura musical em clave de sol.">
+<script src="soundfont.js"></script>
+<style>
+#lesson[hidden],main[hidden],body.reading .free-intro{display:none!important}
+#modeP,#lesson{max-width:1250px;margin:auto;padding:0 20px 18px;display:flex;gap:10px}
+#modeP button{padding:12px 22px}
+#lesson{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start;gap:18px}
+#lesson aside{font-size:14px}
+#lesson select{margin-top:4px}
+#lesson hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#lesson button:disabled{opacity:.45;cursor:default}
+#lesson .two{grid-template-columns:1fr 1fr!important}
+#lesson details{margin-top:18px;font-size:13px;color:var(--sub)}
+#lesson summary{cursor:pointer;font-weight:600;color:var(--brown)}
+#lesson progress{width:100%;accent-color:var(--blue);display:block;margin-top:6px;height:14px}
+.initial,.readingRow{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#firstPitch{display:block;font:700 27px var(--font-title)}
+.readingRow{border-bottom:1px solid #eee5da;padding-bottom:10px;color:var(--sub);font-size:13px}
+.readingRow h2{margin:0}
+#paper{overflow:auto}
+#paper svg{width:100%;min-width:540px;display:block;margin:auto;max-width:810px}
+.legend{border-top:1px solid #eee5da;font-size:12px;color:var(--sub);padding:6px 0}
+.legend span{font-size:20px;color:#d35b00;vertical-align:middle;font-weight:bold}
+#noticeP{padding:10px 12px;border-radius:9px;background:#f5f5e8;color:#485027;font-size:14px;font-weight:600}
+#noticeP.bad{background:#ffebe0;color:#972d0b}
+#entryP{display:grid;grid-template-columns:1fr 185px;gap:12px}
+#entryP div{display:grid;gap:8px}
+#answerP{font:600 17px/1.6 var(--font-body);resize:vertical;overflow-wrap:anywhere;border-color:var(--blue);min-height:88px}
+.sourceP{color:white;background:#341c0ad9;padding:5px 12px;border-radius:8px;margin-top:12px;font-size:11px;text-align:center}
+@media(max-width:900px){#lesson{grid-template-columns:1fr}#lesson hr{margin:10px 0}#lesson aside{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}#lesson aside>*{grid-column:1/-1}#lesson aside hr{display:none}#lesson aside .two{grid-column:auto;align-self:end}}
+@media(max-width:600px){#lesson,#modeP{padding:0 10px 14px}#lesson aside,#entryP{display:block}#entryP div{grid-template-columns:1fr 1fr;margin-top:6px}.initial{margin:12px 0}#modeP button{padding:12px}#lesson details{margin-top:8px}}
+#modeP{align-items:center;flex-wrap:wrap}
+#modeP .modes{display:flex;gap:8px}
+#modeP button[aria-pressed=true]{box-shadow:inset 0 -3px #c97316}
+.instrument-picker{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-left:auto;color:#fff8ed;font-size:13px;font-weight:600}
+.instrument-picker select{width:255px}
+#audioStatus{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;padding:9px 15px;font-size:13px;border-radius:12px;background:#391f09;color:#fff8ed;width:max-content;max-width:92vw;pointer-events:none}
+#audioStatus:empty{display:none}
+#audioStatus.error{color:#fff1be;font-weight:600}
+#lesson aside,#lesson label,#entryP>*{min-width:0}
+#challengeOn{width:auto;margin:0 6px 0 0;vertical-align:middle;accent-color:var(--brown)}
+#lesson .scroll-tip{display:none}
+#noticeP{overflow-wrap:anywhere}
+#lesson #readingHelp{line-height:1.65}
+#guides{display:grid;gap:12px;max-width:1250px;margin:auto;padding:0 20px 20px}
+#guides details{max-width:100%}
+.pedagogy-content{max-width:82ch;margin:1em auto}
+.pedagogy-content li{margin:.65em 0}
+@media(max-width:740px){
+ #modeP .modes,.instrument-picker{width:100%}
+ #modeP button{flex:1;padding:12px 6px}
+ .instrument-picker select{flex:1;width:auto;min-width:0}
+ #audioStatus{text-align:left}
+ #guides{padding-inline:12px}
+}
+@media(max-width:580px){
+ #lesson .scroll-tip{display:block;margin:4px 0 0}
+ .editor-layout{grid-template-columns:minmax(0,1fr)}
+ .editor-layout .buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main,#lesson{grid-template-columns:minmax(0,1fr)}
+ .viewport,.card,.field,.two>*{min-width:0}
+ .chart{height:auto;aspect-ratio:900/480}
+}
+</style>
+</head>
+<body>
+<header>
+<h1 id="appTitle">🐢 Tartaruga Musical</h1>
+<p class="app-subtitle">Micromundo dos intervalos</p>
+<p class="free-intro">Escolha uma nota inicial e escreva intervalos para criar uma melodia. Para ler uma partitura, abra o Desafio de leitura.</p>
+</header>
+<div id="modeP">
+<nav class="modes" aria-label="Modo de atividade">
+<button class="soft" id="freeP" aria-pressed="true">Criação livre</button>
+<button class="neutral" id="readP" aria-pressed="false">Desafio de leitura</button>
+</nav>
+<div class="instrument-picker">
+<label for="instrument">Instrumento</label>
+<select id="instrument" aria-describedby="audioStatus">
+</select>
+</div>
+<div id="audioStatus" role="status"></div>
+</div>
+<main>
+<section class="card">
+<h2>1. Defina o ponto de partida</h2>
+<div class="field"><label for="song">Música de demonstração</label>
+<select id="song">
+<option value="" disabled>Melodia personalizada</option>
+<option value="marcha">Marcha Soldado</option>
+<option value="cravo">O Cravo Brigou com a Rosa</option>
+<option value="ode">Ode à Alegria</option>
+</select>
+<div class="hint" id="contourInfo" hidden>
+</div>
+</div>
+<div class="two">
+<div class="field"><label for="start">Nota inicial</label>
+<select id="start">
+</select>
+</div>
+<div class="field"><label for="tempo">Andamento (BPM)</label><input id="tempo" type="number" min="40" max="220" value="108">
+</div>
+</div>
+<div class="field"><label for="rhythm">Ritmo pronto</label>
+<select id="rhythm">
+</select>
+<div class="hint">Escolha um padrão rítmico ou um espaçamento entre as notas. A nota inicial e os intervalos escritos são preservados.</div>
+</div>
+<div class="challengebox">
+<h2>🎯 Missões musicais</h2><label><input type="checkbox" id="challengeOn"> Ativar restrição pela armadura de clave</label>
+<div class="mission-fields">
+<div class="field"><label for="keySig">Armadura / tonalidade</label>
+<select id="keySig">
+</select>
+</div>
+<div class="field"><label for="challengeType">Missão</label>
+<select id="challengeType">
+<option value="free">Exploração: somente notas diatônicas</option>
+<option value="four">Construir 4 notas diatônicas</option>
+<option value="eight">Construir 8 notas diatônicas</option>
+<option value="return">Criar 8 notas e retornar à inicial</option>
+<option value="majorUp">Escala maior ascendente</option>
+<option value="majorDown">Escala maior descendente</option>
+<option value="minorUp">Menor natural ascendente</option>
+<option value="minorDown">Menor natural descendente</option>
+<option value="maj7">X7M ou Xmaj7</option>
+<option value="dom7">X7</option>
+<option value="min7">Xm7</option>
+<option value="halfDim">Xm7(b5)</option>
+<option value="dim7">Xdim7</option>
+<option value="minMaj7">Xm(7M) ou Xm(maj7)</option>
+<option value="six">X6</option>
+</select>
+<div class="hint">X representa a nota inicial escolhida. Nas missões de acordes, escreva as notas em ordem ascendente. As escalas incluem a oitava final.</div>
+</div>
+</div>
+<p id="keyInfo">Ative para explorar apenas notas pertencentes à armadura.</p>
+<div class="challenge-feedback" id="challengeFeedback" aria-live="polite">
+</div>
+<button class="soft" id="newChallenge" type="button">✦ Começar novo desafio</button>
+</div>
+<h2>2. Escreva os intervalos</h2>
+<div class="field"><label for="code">Digite os intervalos separados por espaços</label>
+<textarea id="code" rows="5" wrap="soft" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Sequência de intervalos separados por espaços">1j d3me d3ma 1j a3ma a3me 1j 1j d3me d2ma a2ma a2me 1j 1j d3me a4j 1j a2ma d2ma d2ma d2me d2ma d2ma</textarea>
+<div class="hint"><span id="demoContext"></span><code>1j</code> repete a mesma nota. Os atalhos <code>u</code> e <code>=</code> são convertidos para <code>1j</code>. Ao completar um comando, a sequência é atualizada automaticamente. Espaço ou Enter finaliza o comando em edição.</div>
+</div>
+<div class="buttons">
+<button id="play" class="primary">▶ Tocar melodia</button>
+<button id="step" class="soft">⏭ Próxima nota</button>
+<button id="stop" class="neutral">■ Parar</button>
+<div class="reverb-control"><label for="reverb">Reverberação <output id="reverbValue" for="reverb">25%</output></label><input id="reverb" type="range" min="0" max="100" step="1" value="25" aria-label="Intensidade da reverberação">
+</div>
+<button id="reset" class="neutral">↺ Reiniciar</button>
+</div>
+<div class="report-controls">
+<div class="field"><label for="studentName">Nome do aluno</label><input id="studentName" type="text" maxlength="160" autocomplete="name" placeholder="Digite o nome para o relatório">
+</div>
+<button id="reportPdf" class="soft" type="button">Gerar relatório em PDF</button>
+<div class="hint">Na janela de impressão, escolha Salvar como PDF.</div>
+</div>
+<div class="help">
+<h2>Vocabulário</h2>
+<p><code>1j</code> primeira justa: repete a nota. Também aceita <code>u</code> e <code>=</code>, exibidos como <code>1j</code>.</p>
+<p><code>a</code> ascendente · <code>d</code> descendente</p>
+<p><code>2ma</code> segunda maior (2 semitons) · <code>2me</code> segunda menor (1 semitom)</p>
+<p>A primeira aumentada também é aceita: <code>a1aum</code> (Dó → Dó♯) e <code>d1aum</code> (Dó → Dó♭). São aceitos intervalos simples e compostos: <code>a9ma</code>, <code>d10me</code>, <code>a11aum</code>, <code>a13ma</code>, <code>a15j</code> etc. Qualidades: <code>ma</code> (maior), <code>me</code> (menor), <code>j</code> (justo), <code>aum</code> (aumentado) e <code>dim</code> (diminuto).</p>
+<p>Exemplo descendente: <code>d3me</code> = terça menor para baixo.</p>
+</div>
+<div class="example" id="investigation"><b>Investigação:</b> construa uma melodia, altere um intervalo e escute o resultado. Depois escolha outro ritmo e compare as duas versões.</div>
+</section>
+<section class="card viewport">
+<div class="topline"><span class="pill" id="badge">Pronto</span><span class="status" id="status">A nota inicial também é tocada.</span>
+</div>
+<canvas class="chart" id="chart" width="900" height="430" aria-label="Gráfico de alturas por tempo">
+</canvas>
+<div class="rhythm">
+<div class="rhythmTitle" id="rhythmTitle">Ritmo</div>
+<div class="rhythmCells" id="rhythmCells">
+</div>
+<div class="hint">Cada célula indica o espaçamento de uma nota em pulsos. Fibonacci repete o ciclo 1, 1, 2, 3, 5, 8, 13, 21, dividido por 8. O exemplo aleatório é sempre o mesmo. Pausas iniciais e finais indicadas são executadas uma vez na reprodução completa.</div>
+</div>
+<div class="notes" id="notes" aria-live="polite">
+</div>
+</section>
+</main>
+<div id="lesson" hidden>
+<aside class="card">
+<h2>Desafio de leitura</h2>
+<strong>Pílulas de Leitura Musical</strong>
+<div class="hint">Clave de sol · 210 trechos</div>
+<div class="two">
+<label>Série<select id="series">
+<option>A</option>
+<option>B</option>
+<option>C</option>
+</select></label>
+<label>Trecho<select id="day">
+</select></label>
+</div>
+<div class="two" style="margin-top:10px">
+<button id="prevP" class="neutral">← Anterior</button>
+<button id="nextP" class="soft">Próxima →</button>
+</div>
+<hr>
+<div class="initial">
+<div>Nota inicial<strong id="firstPitch"></strong>
+</div>
+<button id="listenP" class="neutral">Ouvir nota inicial</button>
+</div>
+<hr>
+<strong id="progressP"></strong><progress id="barP" aria-label="Intervalos identificados"></progress>
+<details id="readingHelp">
+<summary>Como participar</summary>
+<p>Comece na nota indicada. Para ir à seguinte, escreva <b>a</b> para subir ou <b>d</b> para descer, o número e a qualidade. Por exemplo, <code>d3me</code> desce uma terça menor.</p>
+<p>Use <b>ma</b> para maior, <b>me</b> para menor, <b>j</b> para justo, <b>aum</b> para aumentado e <b>dim</b> para diminuto. Para repetir uma nota, use <code>1j</code>.</p>
+<p>Confirme com espaço ou Enter. Considere a armadura e os acidentes. Pausas, pequenas notas de ornamento e prolongamentos por ligadura entram na reprodução automaticamente.</p>
+<p>Ao trocar de trecho, você começa um novo percurso. Veja o tutorial abaixo para praticar com um exemplo.</p>
+</details>
+</aside>
+<div style="min-width:0">
+<section class="card" style="background:white">
+<div class="readingRow">
+<h2>Percurso na partitura</h2><span id="excerpt"></span>
+</div>
+<div id="paper" tabindex="0" aria-label="Partitura com o percurso da tartaruga">
+</div>
+<div class="hint scroll-tip">Deslize a partitura para ver o restante da pauta.</div>
+<div class="legend"><span>┄┄</span> Caminho percorrido　<span>◉</span> Nota atual</div>
+<div id="noticeP" role="status">
+</div>
+</section>
+<section class="card" style="margin-top:14px">
+<h2><label for="answerP">Escreva os intervalos</label>
+</h2>
+<div id="entryP">
+<textarea id="answerP" enterkeyhint="enter" autocorrect="off" rows="3" wrap="soft" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Digite um intervalo e pressione espaço">
+</textarea>
+<div>
+<button class="primary" id="playP">Tocar meu percurso</button>
+<button class="neutral" id="resetP">Recomeçar</button>
+</div>
+</div>
+<div class="hint">Confirme cada intervalo com espaço ou Enter. O percurso segue o ritmo da partitura, com semínima a 120 BPM.</div>
+</section>
+<div class="sourceP">Pílulas de Leitura Musical · Glauber Santiago · Editoração de Larissa Amurov Korsokovas · SEaD/UFSCar, 2015</div>
+</div>
+</div>
+<div id="guides">
+<details class="card pedagogy" id="tutorial">
+<summary>Tutorial pedagógico</summary>
+<div class="pedagogy-content">
+<h2>Da partitura à criação de uma frase</h2>
+<p>Que movimento você precisa fazer para chegar à próxima nota? Trabalhe em dupla. Uma pessoa canta ou indica o movimento com a mão e a outra escreve o intervalo. Troquem os papéis na segunda pauta.</p>
+<h3>1. Leia e antecipe o som</h3>
+<ol>
+<li>Abra <strong>Desafio de leitura</strong>, escolha a série A e o dia 1. Clique em <strong>Ouvir nota inicial</strong>. A tartaruga já está no primeiro Mi4.</li>
+<li>Observe as três primeiras notas. Cante Mi, Mi, Sol. A segunda nota repete a primeira. Digite <code>1j</code> e confirme com espaço ou Enter.</li>
+<li>De Mi a Sol, conte os nomes Mi, Fá e Sol. São três nomes e três semitons. Digite <code>a3me</code> para subir uma terça menor. O círculo deve chegar ao Sol4.</li>
+<li>Antes de continuar, cante a próxima nota. Em que direção ela fica? Se o código ficar selecionado, confira a direção, o número e a qualidade. Escreva a correção no lugar dele e confirme.</li>
+</ol>
+<p>Na leitura, considere a armadura e os acidentes. Pule as pausas e as pequenas notas de ornamento. Uma ligadura de prolongamento mantém o som e a tartaruga percorre a continuação sozinha. Use <code>1j</code> quando houver um novo ataque na mesma nota.</p>
+<p>Marque o pulso e cante a frase antes de clicar em <strong>Tocar meu percurso</strong>. A tartaruga percorre a parte que você já resolveu, com o ritmo da partitura. No início de A1, os dois Mis duram um pulso cada e o Sol dura dois. Continue contando durante as pausas.</p>
+<p><strong>Recomeçar</strong> limpa a resposta. <strong>Próxima</strong> percorre os dias 1 a 70 da série A, depois os da B e por fim os da C. Trocar de trecho inicia outra resposta.</p>
+<h3>2. Transforme o que você leu</h3>
+<ol>
+<li>Abra <strong>Criação livre</strong>. Desative a restrição pela armadura, escolha <strong>Mi4</strong> e substitua o texto da demonstração por <code>1j a3me</code>. Use <strong>Próxima nota</strong> três vezes e confira Mi4, Mi4, Sol4.</li>
+<li>Imagine o som de uma terça maior a partir de Mi4. Cante a nota que espera ouvir. Troque apenas o último comando por <code>a3ma</code> e clique em <strong>Tocar melodia</strong>. Por que agora o gráfico termina em Sol♯4?</li>
+<li>Escolha outro <strong>Instrumento</strong> e repita a frase. Depois, mantenha o instrumento e mude apenas o <strong>Ritmo pronto</strong>. O que mudou no som? O que permaneceu no desenho das alturas?</li>
+</ol>
+<p>Os dois modos usam o mesmo instrumento. A primeira utilização de um timbre requer conexão para baixar suas amostras. Aguarde o carregamento. Se houver falha, confira a conexão e tente de novo.</p>
+<h3>3. Compartilhe uma escolha</h3>
+<p>Crie outro final e peça à dupla que descubra qual comando mudou. Em <strong>Criação livre</strong>, preencha <strong>Nome do aluno</strong>, clique em <strong>Gerar relatório em PDF</strong> e escolha <strong>Salvar como PDF</strong>. Guarde os comandos à parte para reconstruir a frase.</p>
+<p><strong>Para o professor</strong> · Peça que cada dupla cante as duas versões e explique uma revisão. Observe se o estudante reconhece a direção, conta os graus e justifica a qualidade do intervalo. O contador de acertos registra apenas o percurso da pílula atual.</p>
+</div>
+</details>
+<details class="card pedagogy" id="pedagogy">
+<summary>Fundamentação pedagógica</summary>
+<div class="pedagogy-content">
+<h2>Um micromundo para ler, ouvir e criar música</h2>
+<h3>Um ambiente para experimentar, descobrir e construir conhecimentos musicais</h3>
+<p>O <strong>Tartaruga Musical — Micromundo dos Intervalos</strong> é um aplicativo educacional que permite explorar conceitos musicais por meio da experimentação e da criação de melodias. Sua proposta é oferecer ao estudante um pequeno universo musical no qual ele pode realizar operações, observar e ouvir seus resultados, modificar suas escolhas e descobrir relações entre notas, intervalos, ritmos e estruturas musicais.</p>
+<p>O aplicativo foi inspirado nas ideias do educador e matemático <strong>Seymour Papert (1928–2016)</strong>, especialmente em sua concepção de <em>micromundos</em> e nas experiências desenvolvidas com a linguagem de programação LOGO, conhecida pela utilização de uma tartaruga que se movimenta a partir de comandos fornecidos pelo usuário.</p>
+<p>Na experiência original da tartaruga LOGO, a criança pode explorar conceitos geométricos fazendo a tartaruga avançar, girar e desenhar trajetórias. No Tartaruga Musical, a ideia foi adaptada ao universo da música: a tartaruga percorre um espaço gráfico no qual os movimentos representam relações entre alturas sonoras, enquanto os comandos digitados pelo estudante determinam os intervalos de uma melodia.</p>
+<h3>Como funciona o aplicativo?</h3>
+<p>Na <strong>Criação livre</strong>, o estudante escolhe uma nota inicial e constrói uma sequência musical com comandos de intervalo. Partindo de Dó4, <code>a2ma a2ma a2me</code> produz <strong>Dó4 – Ré4 – Mi4 – Fá4</strong>.</p>
+<p>Cada comando representa uma operação musical. <code>a2ma</code>, por exemplo, significa subir uma segunda maior. O aplicativo calcula a nota resultante, apresenta sua representação gráfica e reproduz o som correspondente.</p>
+<p>O estudante pode continuar acrescentando intervalos, modificar os comandos anteriores e experimentar diferentes possibilidades. Os intervalos não são apresentados apenas como conceitos teóricos a memorizar, mas como relações que podem ser manipuladas e investigadas.</p>
+<p>Uma tartaruga animada percorre o caminho entre as notas, tornando visível o contorno melódico. O aplicativo também preserva a grafia enarmônica, distinguindo, por exemplo, Ré sustenido de Mi bemol, mesmo que as duas notas produzam a mesma frequência no sistema temperado utilizado.</p>
+<p>O ambiente oferece diferentes padrões rítmicos, permitindo que uma mesma sequência de alturas seja experimentada com organizações temporais distintas. Dessa forma, o estudante pode investigar como o ritmo interfere na percepção de uma melodia, mesmo quando suas notas permanecem inalteradas.</p>
+<h3>Da leitura à autoria</h3>
+<p>No <strong>Desafio de leitura</strong>, a partitura oferece o ponto de partida. A coleção <em>Pílulas de Leitura Musical — Clave de sol</em> reúne 210 trechos em três séries de 70. O estudante vê a escrita musical e constrói, intervalo por intervalo, o percurso da tartaruga sobre as notas. A linha tracejada registra o caminho já descoberto.</p>
+<p>A leitura pede duas decisões diferentes. Contar os nomes das notas, incluindo as extremidades, permite identificar o número do intervalo. Para determinar sua qualidade, é preciso considerar também a armadura e os acidentes. De Mi a Sol e de Mi a Sol♯ há uma terça. Ao cantar e conferir os dois movimentos, a turma pode discutir por que uma é menor e a outra é maior.</p>
+<p>Quando uma resposta diverge da partitura, a tartaruga permanece na última nota correta. O professor pode pedir que o estudante aponte as duas notas envolvidas, antecipe o som e justifique o próximo comando. A revisão torna visível como o estudante pensou.</p>
+<p>Ao ouvir o percurso com as durações da partitura, a turma pode marcar a pulsação e acompanhar a relação entre cada ataque e sua posição no compasso. Peça que sustente com a voz uma nota ligada e depois cante dois ataques na mesma altura. Essa diferença ajuda a decidir quando escrever <code>1j</code>. Nos trechos marcados com <em>swing</em>, compare a duração das duas colcheias de cada par.</p>
+<p>Ao levar um motivo lido para a criação livre, cada estudante pode propor outro final ou mudar a nota inicial. O grupo pode ouvir a mesma sequência ao piano e à flauta, identificar o que permaneceu e discutir como o timbre influencia a percepção da frase.</p>
+<h3>Diferentes possibilidades de exploração</h3>
+<p>O aplicativo oferece melodias conhecidas, como <em>Marcha Soldado</em>, <em>O Cravo Brigou com a Rosa</em> e o tema <em>Ode à Alegria</em>, da Nona Sinfonia de Beethoven. Esses exemplos podem ser utilizados como ponto de partida para observar sua organização intervalar e experimentar transformações.</p>
+<p>Também foram incorporados exemplos baseados em contornos gráficos de paisagens e objetos, como montanhas, dunas, uma ilha, uma ponte, prédios, um castelo e um veleiro. Essas representações permitem investigar as relações entre formas visuais e movimentos melódicos, transformando desenhos em sequências musicais que podem ser ouvidas e modificadas.</p>
+<p>Outra possibilidade é a realização de <strong>missões musicais</strong>. O estudante pode, por exemplo, receber o desafio de construir uma melodia com determinado número de notas, retornar à nota inicial, elaborar uma escala ou construir acordes com diferentes estruturas.</p>
+<p>Há ainda a possibilidade de ativar restrições relacionadas às armaduras de clave. Nesse caso, o ambiente verifica se as notas produzidas pertencem à coleção diatônica selecionada. Quando uma operação não atende às condições estabelecidas, o aplicativo apresenta uma indicação visual e um sinal sonoro de erro.</p>
+<p>O estudante pode então reconsiderar suas escolhas e experimentar outras soluções.</p>
+<p>O relatório em PDF da criação livre registra o gráfico e as condições da atividade. Para acompanhar a leitura, o docente pode anotar a série, o dia e a explicação que a dupla deu para um intervalo. Completar uma pílula informa quais comandos foram aceitos. Cantar a frase e justificar uma correção trazem outras evidências de compreensão.</p>
+<h3>Por que chamar esse ambiente de micromundo?</h3>
+<p>O conceito de <strong>micromundo</strong> está associado à obra de Seymour Papert, especialmente ao livro <em>Mindstorms: Children, Computers, and Powerful Ideas</em> (1980).</p>
+<p>De maneira simplificada, um micromundo pode ser compreendido como um ambiente que apresenta um universo delimitado de objetos, relações e regras, permitindo que o aprendiz explore seu funcionamento por meio de ações e experimentações.</p>
+<p>Em vez de apresentar o conhecimento exclusivamente por explicações e demonstrações, o micromundo cria condições para que determinadas relações possam ser experimentadas diretamente.</p>
+<p>Na geometria da tartaruga LOGO, por exemplo, conceitos como distância, direção e ângulo podem ser investigados por meio dos movimentos programados pelo estudante. Ao modificar um comando, ele observa como a trajetória se transforma e pode formular novas hipóteses sobre o comportamento das figuras.</p>
+<p>No Tartaruga Musical, procuramos aplicar essa mesma concepção às relações entre alturas sonoras. O estudante dispõe de um conjunto de operações musicais e pode utilizá-las para construir melodias, experimentar transformações, comparar resultados e investigar regularidades.</p>
+<p>O ambiente apresenta características importantes de um micromundo: um domínio conceitual delimitado, regras internas de funcionamento, objetos manipuláveis, possibilidades de exploração e respostas perceptíveis às ações realizadas.</p>
+<p>A intenção é que conceitos musicais abstratos possam ser experimentados por meio da articulação entre comandos, representações visuais e experiências auditivas.</p>
+<h3>Qual é a relação com o construcionismo?</h3>
+<p>Papert desenvolveu a perspectiva educacional conhecida como <strong>construcionismo</strong>, relacionada ao construtivismo de Jean Piaget, mas com particular atenção ao papel da construção de objetos significativos nos processos de aprendizagem.</p>
+<p>Nessa perspectiva, aprender não significa apenas receber informações ou reproduzir procedimentos apresentados pelo professor. A construção de algo — como um programa, um desenho, um modelo ou uma produção musical — pode oferecer oportunidades para pensar, experimentar, enfrentar problemas e reorganizar conhecimentos.</p>
+<p>No Tartaruga Musical, o estudante constrói melodias por meio de operações intervalares. Cada sequência produzida pode funcionar como um objeto de investigação: é possível escutá-la, examiná-la, modificá-la e compará-la com outras construções.</p>
+<p>A relação entre ação e resultado é especialmente importante. Quando um intervalo é alterado, o estudante pode observar imediatamente a consequência dessa decisão na representação gráfica e na sonoridade da melodia.</p>
+<p>O erro também pode adquirir uma função pedagógica. Em vez de ser considerado apenas um resultado indesejado, pode tornar-se um ponto de partida para investigar por que determinada sequência não produziu o resultado esperado e quais transformações seriam necessárias para alcançar outro objetivo.</p>
+<p>É importante observar, entretanto, que a simples utilização de um micromundo não garante uma aprendizagem construcionista. O modo como as atividades são propostas, as perguntas formuladas, os conhecimentos prévios dos estudantes e as oportunidades de exploração e reflexão também influenciam a experiência educativa.</p>
+<h3>Como utilizar pedagogicamente?</h3>
+<p>O Tartaruga Musical pode ser utilizado em atividades de teoria musical, percepção, criação melódica, composição e formação de professores.</p>
+<p>O docente pode propor desafios específicos, mas também permitir que os estudantes desenvolvam suas próprias investigações.</p>
+<p>Por exemplo, em vez de solicitar apenas a identificação de uma terça maior, o professor pode convidar os estudantes a construir melodias utilizando terças, comparar seus resultados e investigar as diferenças entre intervalos maiores e menores.</p>
+<p>Em outra atividade, pode solicitar a criação de duas melodias com os mesmos intervalos, mas ritmos diferentes, incentivando a discussão sobre as transformações perceptivas produzidas pela organização temporal.</p>
+<p>Também é possível propor a construção de melodias a partir de contornos visuais, investigar as características intervalares de canções conhecidas ou experimentar diferentes caminhos para retornar à nota inicial.</p>
+<p>Nessas situações, o aplicativo deixa de funcionar apenas como um recurso para demonstrar conceitos e passa a constituir um espaço de experimentação musical.</p>
+<p>O papel do professor é especialmente relevante na proposição de problemas, na orientação das investigações e na criação de oportunidades para que os estudantes compartilhem, discutam e sistematizem suas descobertas.</p>
+<h3>Uma proposta em desenvolvimento</h3>
+<p>O Tartaruga Musical é um protótipo educacional que integra iniciativas de desenvolvimento e investigação de recursos para o ensino e a aprendizagem de música mediados por tecnologias digitais.</p>
+<p>Seu propósito não é substituir a prática instrumental, vocal, a escuta musical ou outras experiências fundamentais da educação musical, mas acrescentar uma possibilidade de exploração e construção de conhecimentos.</p>
+<p>A proposta também pode ser entendida como um convite à reflexão sobre as tecnologias educacionais: mais do que utilizar computadores para apresentar conteúdos ou corrigir respostas, podemos desenvolver ambientes nos quais os estudantes tenham oportunidades de agir sobre os próprios objetos de conhecimento.</p>
+<p><strong>A proposta é aprender música construindo, ouvindo, lendo e transformando relações musicais.</strong></p>
+<hr>
+<p>As <em>Pílulas de Leitura Musical</em> são de Glauber Santiago, com editoração de Larissa Amurov Korsokovas, SEaD/UFSCar, 2015. Os timbres vêm do banco FluidR3_GM, distribuído pelo projeto <a href="https://github.com/gleitz/midi-js-soundfonts">MIDI.js Soundfonts</a> sob <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+<p><strong>Desenvolvimento:</strong> Professor Dr. Glauber Santiago — Departamento de Artes e Comunicação (DAC/UFSCar).</p>
+<p><strong>Apoio:</strong> <a href="https://grupohorizonte.ufscar.br/" target="_blank" rel="noopener noreferrer">Grupo de Pesquisa Horizonte</a>  <br><strong>Website:</strong> <a href="https://servidores.ufscar.br/glauber/" target="_blank" rel="noopener noreferrer">https://servidores.ufscar.br/glauber/</a>
+</p>
+<p><strong>Acesse o aplicativo:</strong> <a href="https://glauberlasantiago.github.io/micromundo-dos-intervalos/" target="_blank" rel="noopener noreferrer">https://glauberlasantiago.github.io/micromundo-dos-intervalos/</a>
+</p>
+</div>
+</details>
+</div>
+<footer>
+<div class="footer-inner">Desenvolvido pelo <strong>professor Dr. Glauber Santiago</strong> — DAC/UFSCar<br>Apoio: <a href="https://grupohorizonte.ufscar.br/" target="_blank" rel="noopener noreferrer">Grupo de Pesquisa Horizonte ↗</a> • <a href="https://servidores.ufscar.br/glauber/" target="_blank" rel="noopener noreferrer">🌐 Website do Docente ↗</a><br><small>Micromundo inspirado em Seymour Papert e na linguagem LOGO. Grafia musical preservada por graus diatônicos e alterações; reprodução em temperamento igual.</small>
+</div>
+</footer>
+<script>
 const viewPanel=document.querySelector('.viewport'),codeField=document.getElementById('code').closest('.field'),editorHeading=codeField.previousElementSibling,editorControls=codeField.nextElementSibling,workspace=document.createElement('div'),editor=document.createElement('section'),editorLayout=document.createElement('div');
 workspace.className='workspace';editor.className='card editor';editorLayout.className='editor-layout';
 document.querySelector('main').append(workspace);workspace.append(viewPanel,editor);editor.append(editorHeading,editorLayout);editorLayout.append(codeField,editorControls);
 editor.append(document.querySelector('.report-controls'));
-workspace.append(document.getElementById('pedagogy'));
 const rhythmPanel=document.querySelector('.rhythm'),rhythmAccordion=document.createElement('details'),rhythmSummary=document.createElement('summary'),rhythmCells=rhythmPanel.querySelector('.rhythmCells'),rhythmHint=rhythmPanel.querySelector('.hint'),melodyNotes=document.querySelector('.notes');
 rhythmAccordion.className='rhythm';rhythmSummary.className='rhythmTitle';rhythmSummary.id='rhythmTitle';rhythmPanel.replaceWith(rhythmAccordion);rhythmAccordion.append(rhythmSummary,rhythmCells,rhythmHint,melodyNotes);
 const songs=[{"id":"marcha","title":"Marcha Soldado","start":{"letter":4,"alt":0,"octave":4,"midi":67},"tokens":["1j","d3me","d3ma","1j","a3ma","a3me","1j","1j","d3me","d2ma","a2ma","a2me","1j","1j","d3me","a4j","1j","a2ma","d2ma","d2ma","d2me","d2ma","d2ma"],"durations":[1.0,0.5,0.5,1.0,0.5,0.5,0.5,0.5,0.5,0.5,1.5,0.5,0.5,0.5,0.5,0.5,1.0,0.5,0.5,0.5,0.5,0.5,0.5,1.0],"leadingRest":0,"trailingRest":1.0,"key":0},{"id":"cravo","title":"O Cravo Brigou com a Rosa","start":{"letter":3,"alt":0,"octave":4,"midi":65},"tokens":["1j","d3me","a6me","d2me","d2ma","d2ma","d2ma","a3ma","1j","d3ma","a5j","d2me","d2ma","d2ma","1j","1j","a4j","1j","d2me","a3me","d2ma","d2me","d2ma","1j","d2ma","a3ma","d2ma","d3ma","d3me","d2ma","1j"],"durations":[1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0,1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0,1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0,1.0,1.0,0.5,0.5,0.5,0.5,1.0,1.0],"leadingRest":2.0,"trailingRest":1.0,"key":9},{"id":"ode","title":"Ode à Alegria","start":{"letter":3,"alt":1,"octave":4,"midi":66},"tokens":["1j","a2me","a2ma","1j","d2ma","d2me","d2ma","d2ma","1j","a2ma","a2ma","1j","d2ma","1j"],"durations":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,2],"leadingRest":0,"trailingRest":0,"key":2}];
@@ -299,7 +643,9 @@ function parse(overrideTokens=null){
  }
  return timedNotes(out);
 }
-function stop(){playing=false;runId++;if(animationFrame!==null){cancelAnimationFrame(animationFrame);animationFrame=null;}activeIndex=-1;turtlePosition=null;els.badge.textContent='Parado';draw()}
+function stop(silence=true){
+ if(silence){soundFont.stopAll();audioMessage('')}
+ playing=false;runId++;if(animationFrame!==null){cancelAnimationFrame(animationFrame);animationFrame=null;}activeIndex=-1;turtlePosition=null;els.badge.textContent='Parado';draw()}
 let lastErrorKey=null;
 function removeInputToken(position){
  const raw=els.code.value,matches=[...raw.matchAll(/\S+/g)],token=matches[position-1];
@@ -375,44 +721,47 @@ function setReverbLevel(value){
  document.getElementById('reverbValue').textContent=reverbLevel+'%';
  if(audio && reverbChains.has(audio))updateReverb(reverbChains.get(audio),audio);
 }
-async function playTone(frequenciaBase,audioContext,duracao=1.01){
- if(!Number.isFinite(frequenciaBase)||frequenciaBase<=0)throw new RangeError('A frequência deve ser positiva.');
- if(audioContext.state==='suspended')await audioContext.resume();
- const carrier=audioContext.createOscillator(),modulator=audioContext.createOscillator();
- const modGain=audioContext.createGain(),outputGain=audioContext.createGain();
- const inicio=audioContext.currentTime,ataque=inicio+.01,fimModulacao=ataque+1;
- const fimSustain=inicio+Math.max(.12,duracao),fimRelease=fimSustain+.2,fim=fimRelease+.005,minimo=.0001;
- carrier.type='sine';modulator.type='sine';
- carrier.frequency.setValueAtTime(frequenciaBase*1,inicio);
- modulator.frequency.setValueAtTime(frequenciaBase*14,inicio);
- modulator.connect(modGain);modGain.connect(carrier.frequency);
- carrier.connect(outputGain);outputGain.connect(getReverbChain(audioContext).input);
- // Pico de desvio de frequência de 1074 Hz, conforme o timbre informado.
- modGain.gain.setValueAtTime(0,inicio);
- modGain.gain.linearRampToValueAtTime(1074,ataque);
- modGain.gain.exponentialRampToValueAtTime(minimo,fimModulacao);
- modGain.gain.setValueAtTime(0,fimModulacao+.005);
- // ADSR: ataque de 10 ms, decaimento até 50%, sustentação e release de 200 ms.
- outputGain.gain.setValueAtTime(0,inicio);
- outputGain.gain.linearRampToValueAtTime(.53,ataque);
- outputGain.gain.exponentialRampToValueAtTime(.265,inicio+.12);
- outputGain.gain.setValueAtTime(.265,fimSustain);
- outputGain.gain.exponentialRampToValueAtTime(minimo,fimRelease);
- outputGain.gain.linearRampToValueAtTime(0,fim);
- carrier.onended=()=>{modulator.disconnect();modGain.disconnect();carrier.disconnect();outputGain.disconnect();};
- carrier.start(inicio);modulator.start(inicio);carrier.stop(fim);modulator.stop(fim);
-}
-function tone(m,dur){
+function audioContext(){
  if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
- playTone(440*Math.pow(2,(m-69)/12),audio,dur*60/tempo()).catch(err=>{
-  console.warn('Não foi possível tocar a nota.',err);
-  els.status.textContent='Não foi possível tocar a nota. Clique em Tocar melodia para liberar o áudio.';
- });
+ return audio;
+}
+function audioMessage(text,failed=false){
+ const status=document.getElementById('audioStatus');
+ status.className=failed?'error':'';
+ status.textContent=text;
+}
+const soundFont=new SoundFontEngine({
+ context:audioContext,
+ output:ctx=>getReverbChain(ctx).input,
+ notify:audioMessage
+});
+function soundFailure(){
+ audioMessage('Áudio indisponível. Confira a conexão e toque novamente para liberar o som ou recarregar o instrumento.',true);
+}
+async function prepareSound(notes){
+ const generation=soundFont.generation;
+ audioMessage('Preparando o som…');
+ try{
+  await soundFont.preloadNotes(notes);
+  if(generation!==soundFont.generation)return false;
+  audioMessage('');
+  return true;
+ }catch{
+  if(generation===soundFont.generation)soundFailure();
+  return false;
+ }
+}
+function tone(m,dur,live=playing){
+ const generation=soundFont.generation;
+ if(!soundFont.instrumentCache.has(soundFont.instrument))audioMessage('Carregando instrumento…');
+ return soundFont.playNote(m,dur*60/tempo(),soundFont.volume,{live}).then(voice=>{
+  if(voice&&!soundFont.loading)audioMessage('');
+ }).catch(()=>{if(generation===soundFont.generation)soundFailure()});
 }
 // Sinal acústico breve para intervalos que infringem o desafio ou os limites aceitos.
 async function errorSound(){
  try{
-  if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
+  audioContext();
   // Aguarda a ativação do áudio antes de agendar o ruído.
   if(audio.state!=='running') await audio.resume();
   if(audio.state!=='running')throw new Error('O navegador bloqueou o áudio. Clique em Tocar melodia para liberá-lo.');
@@ -430,7 +779,7 @@ async function errorSound(){
   noise.start(now);noise.stop(now+duration);
  }catch(err){
   console.warn('Não foi possível emitir o sinal de erro.',err);
-  els.status.textContent+=' (Som bloqueado: clique em Tocar melodia.)';
+  soundFailure();
  }
 }
 // A travessia dura o valor rítmico da nota anterior. O som seguinte só começa na chegada.
@@ -458,7 +807,12 @@ function waitRemaining(ms,id){return new Promise(resolve=>{
 })}
 async function play(){
  stop();if(!prepare(null,true,true))return;
- playing=true;const id=++runId;els.badge.textContent='Executando';
+ playing=true;const id=++runId;
+ els.badge.textContent='Preparando';
+ const ready=await prepareSound(melody.map(n=>n.midi));
+ if(id!==runId)return;
+ if(!ready){playing=false;els.badge.textContent='Sem áudio';return}
+ els.badge.textContent='Executando';
  if(melody[0].start>0){els.status.textContent='Pausa inicial: '+melody[0].start+' pulso(s)';if(!await waitRemaining(melody[0].start*60000/tempo(),id))return;}
  for(let i=0;i<melody.length;i++){
   if(!playing||id!==runId)return;
@@ -476,6 +830,9 @@ async function step(){
  const nextCursor=cursor;stop();if(!prepare(null,true,true))return;cursor=nextCursor<melody.length?nextCursor:0;
  playing=true;const id=++runId;
  const index=cursor,n=melody[index];
+ const ready=await prepareSound([n.midi]);
+ if(id!==runId)return;
+ if(!ready){playing=false;els.badge.textContent='Sem áudio';return}
  if(index>0){
   const previous=melody[index-1];activeIndex=index-1;
   turtlePosition={time:previous.start,midi:previous.midi};
@@ -594,7 +951,7 @@ function updateTypingPreview(){
  const appended=complete.length===before.length+1 && before.every((x,i)=>x===complete[i]);
  // Guarda os comandos completos para tocar apenas a nova nota acrescentada.
  lastCompletedTokens=[...complete];
- stop();
+ stop(playing);
  const ok=prepare(complete,true,true);
  if(ok){
    if(pending){
@@ -611,7 +968,7 @@ function updateTypingPreview(){
  }
 }
 els.code.addEventListener('input',updateTypingPreview);
-els.code.addEventListener('keydown',e=>{if(e.key===' ' || e.key==='Enter'){try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();}catch(_){}}if(e.key==='Enter'){e.preventDefault(); const a=els.code.selectionStart,b=els.code.selectionEnd;els.code.setRangeText(' ',a,b,'end');els.code.dispatchEvent(new Event('input',{bubbles:true}));}});
+els.code.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); const a=els.code.selectionStart,b=els.code.selectionEnd;els.code.setRangeText(' ',a,b,'end');els.code.dispatchEvent(new Event('input',{bubbles:true}));}});
 els.start.addEventListener('change',()=>{stop();lastCompletedTokens=[];prepare()});
 els.rhythm.addEventListener('change',()=>{stop();prepare()});
 // Ao desativar a restrição, elimina o erro diatônico e revalida toda a melodia.
@@ -635,7 +992,18 @@ document.getElementById('newChallenge').addEventListener('click',()=>{
 });
 els.code.addEventListener('change',()=>{stop();prepare(null,true,true)});
 loadSong('marcha');
-</script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script><script>
+</script>
+<script src="instruments.js">
+</script>
+<script src="trechos-musicais/banco.js">
+</script>
+<script src="reading.js">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js">
+</script>
+<script>
 (function(){
  var h=document.getElementById('appTitle');
  if(!h||!window.gsap||!window.ScrambleTextPlugin)return;
@@ -647,4 +1015,5 @@ loadSong('marcha');
  h.textContent='';h.appendChild(real);h.appendChild(fx);
  gsap.to(fx,{duration:1.6,ease:'none',scrambleText:{text:finalText,chars:'upperCase',revealDelay:0.2},onComplete:function(){fx.textContent=finalText;}});
 })();
-</script></body></html>
+</script>
+</body></html>

@@ -28,7 +28,9 @@ function app(reset=true) {
   get('code').value = html.match(/<textarea\b[^>]*id="code"[^>]*>([\s\S]*?)<\/textarea>/)[1];
   const context = vm.createContext({document: {getElementById: get, querySelector: get, createElement: () => element()},
     console, Event: class {constructor(type) {this.type = type;}}, window: {}, cancelAnimationFrame() {}, requestAnimationFrame() {return 1;}, performance: {now: () => 0}});
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'soundfont.js'), 'utf8'), context);
   vm.runInContext(script, context);
+  vm.runInContext('soundFont.preloadNotes=async()=>{};', context);
   vm.runInContext(`let errorCount=0,noteCount=0;errorSound=()=>{errorCount++};tone=()=>{noteCount++};glide=async()=>true;`, context);
   if(reset)vm.runInContext(`els.start.value=JSON.stringify({letter:0,alt:0,octave:4,midi:60});els.code.value='';els.rhythm.value='0';lastCompletedTokens=[];challengeOn.checked=true;prepare();`, context);
   return {run: code => vm.runInContext(code, context), get, canvasCalls, input(value) {get('code').value=value;get('code').dispatchEvent({type:'input'});}};
