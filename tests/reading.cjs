@@ -78,7 +78,15 @@ for(const [i,{id,points}] of bank.entries()){
       return code;
     });
   })()`);
+  const layout=run(`readingPositions(readingBank[${i}])`);
   for(const [j,p] of points.entries()){
+    const note=layout[j], previous=layout[j-1];
+    assert(note.runnerY-15>=-5,id+' tartaruga dentro da imagem');
+    assert(note.runnerY+1.3<p[7],id+' indicação acima da notação');
+    assert(note.runnerY<note.y-p[6]*.443,id+' haste descoberta');
+    if(previous && previous.row===note.row && Math.abs(previous.y-note.y)>1){
+      assert((note.runnerY-previous.runnerY)*(note.y-previous.y)>0,id+' movimento acompanha a direção da nota');
+    }
     if(p[5])assert.deepEqual(p.slice(3,5),points[j-1].slice(3,5),id);
     if(j && p[0]===points[j-1][0])assert(p[1]>points[j-1][1],id);
   }
@@ -97,4 +105,4 @@ for(const [i,{id,points}] of bank.entries()){
 }
 assert.equal(get('nextP').disabled,true);
 assert.match(get('noticeP').textContent,/Fim da coleção/);
-console.log('OK 210 pílulas, '+total+' intervalos, grafia, ligaduras, ordem, correção e alternância de modos.');
+console.log('OK 210 pílulas, '+total+' intervalos, durações, grafia, posição da tartaruga, ligaduras, ordem, correção e alternância de modos.');

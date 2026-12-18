@@ -29,13 +29,13 @@ A coleção **Pílulas de Leitura Musical — Clave de sol** tem três séries d
 
 1. Ouça a nota inicial. A tartaruga já começa nela. Leia o intervalo até o próximo ataque.
 2. Digite um código e confirme com **espaço** ou **Enter**. Considere a direção, a distância entre os nomes das notas, a armadura e os acidentes.
-3. Um acerto faz a tartaruga avançar e marca o percurso na partitura. Um erro mantém a última posição correta e seleciona o comando para substituição. Corrija-o e confirme de novo.
+3. A cada acerto, a tartaruga avança e acompanha as subidas e descidas da melodia. Ela fica próxima à nota, deixando espaço para hastes, barras e sinais. O círculo indica a nota atual. Um erro mantém a última posição correta e seleciona o comando para substituição. Corrija-o e confirme de novo.
 4. Use **Tocar meu percurso** para escutar a parte já resolvida com o ritmo da partitura. A reprodução inclui a duração completa da última nota alcançada. Em telas estreitas, deslize a pauta horizontalmente.
 5. **Recomeçar** limpa a resposta da pílula. Trocar de trecho também inicia uma resposta nova. Alternar os modos preserva o trabalho de cada um enquanto a página estiver aberta. Recarregar a página reinicia a sessão.
 
 As pausas e as pequenas notas de ornamento não exigem comandos. Uma nota ligada por prolongamento continua o som anterior e a tartaruga atravessa a ligadura automaticamente. Para um novo ataque na mesma nota, use `1j`.
 
-O percurso segue as durações do MusicXML, com semínima a 120 BPM, independentemente dos controles de ritmo e andamento da criação livre. A reprodução respeita pausas, pontos de aumento, quiálteras e ligaduras. Nos nove trechos marcados com *swing*, o primeiro tempo de cada par de colcheias ocupa dois terços do pulso. As pequenas notas de ornamento não têm duração definida nos arquivos. Elas usam até um terço do tempo da nota principal, mantendo o próximo ataque no lugar.
+O percurso segue as durações do MusicXML, com semínima a 120 BPM, independentemente dos controles de ritmo e andamento da criação livre. A reprodução respeita pausas, pontos de aumento, quiálteras e ligaduras. Nos nove trechos marcados com *swing*, a primeira colcheia de cada par ocupa dois terços do pulso. As pequenas notas de ornamento não têm duração definida nos arquivos. Elas usam até um terço do tempo da nota principal, mantendo o próximo ataque no lugar.
 
 ## Comandos de intervalos
 
@@ -176,7 +176,7 @@ O aplicativo é estático e dispensa compilação. Para publicá-lo, mantenha a 
 | `instruments.js` | Nomes de arquivo e rótulos em português dos 128 programas, agrupados por família |
 | `reading.js` | Navegação, comparação de intervalos e animação na partitura |
 | `trechos-musicais/banco.js` | Posições, alturas, grafias, ligaduras e tempos das 210 pílulas |
-| `tools/ritmos.py` | Extração e conferência do ritmo dos 70 arquivos MusicXML |
+| `tools/ritmos.py` | Extração e conferência do ritmo e das hastes dos 70 arquivos MusicXML |
 | `trechos-musicais/partituras/` e `tartaruga.png` | Imagens da edição impressa e da tartaruga |
 
 Os dois MusicXML da raiz e os arquivos `trechos-musicais/01.mxl` a `70.mxl` são referências para conferência. O navegador exibe a imagem de cada trecho selecionado. A pílula **B65**, no compasso 11, segue a edição impressa, em que o segundo Sol3 prolonga o primeiro. O arquivo MusicXML original registra Sol♯3 no segundo ponto e foi mantido intacto.
@@ -203,7 +203,9 @@ node tests/spacing.cjs
 node tests/missions-report.cjs
 ```
 
-Com Python 3.9 ou superior, `python tools/ritmos.py` confere as 4.118 figuras com altura, as pausas e as durações a partir dos arquivos MusicXML, incluindo a exceção documentada de B65. Para regenerar os tempos após alterar as fontes, execute `python tools/ritmos.py --atualizar`. Cada semínima vale 24 unidades. Os tempos de início incluem as pausas escritas e descartam preenchimentos invisíveis do editor. O relógio da Web Audio API guia tanto a reprodução quanto a posição da tartaruga.
+Com Python 3.9 ou superior, `python tools/ritmos.py` confere as 4.118 figuras com altura, as hastes, as pausas e as durações a partir dos arquivos MusicXML, incluindo a exceção documentada de B65. Cada semínima vale 24 unidades. Os tempos de início incluem as pausas escritas e descartam preenchimentos invisíveis do editor. O relógio da Web Audio API guia tanto a reprodução quanto a posição da tartaruga.
+
+Para recalcular os tempos e a altura da tartaruga após alterar as fontes, use `python tools/ritmos.py --atualizar`. Só essa etapa requer a biblioteca Pillow, usada para medir o espaço livre acima das notas na edição impressa. O aplicativo e os testes funcionam sem ela.
 
 Os testes Node verificam os 3.694 intervalos das pílulas, a navegação, a criação, o relatório e o áudio em ambiente simulado. No navegador, confira a reprodução, a troca de instrumento, o percurso nas duas pautas, a impressão e a aparência em telas estreitas.
 

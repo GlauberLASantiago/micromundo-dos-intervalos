@@ -277,6 +277,7 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 <strong id="progressP"></strong><progress id="barP" aria-label="Intervalos identificados"></progress>
 <details id="readingHelp">
 <summary>Como participar</summary>
+<p>O círculo marca a nota atual. A tartaruga sobe e desce com as notas e abre espaço para hastes, barras e sinais da partitura.</p>
 <p>Comece na nota indicada. Para ir à seguinte, escreva <b>a</b> para subir ou <b>d</b> para descer, o número e a qualidade. Por exemplo, <code>d3me</code> desce uma terça menor.</p>
 <p>Use <b>ma</b> para maior, <b>me</b> para menor, <b>j</b> para justo, <b>aum</b> para aumentado e <b>dim</b> para diminuto. Para repetir uma nota, use <code>1j</code>.</p>
 <p>Confirme com espaço ou Enter. Considere a armadura e os acidentes. Pausas, pequenas notas de ornamento e prolongamentos por ligadura entram na reprodução automaticamente.</p>
@@ -325,7 +326,7 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 <li>Antes de continuar, cante a próxima nota. Em que direção ela fica? Se o código ficar selecionado, confira a direção, o número e a qualidade. Escreva a correção no lugar dele e confirme.</li>
 </ol>
 <p>Na leitura, considere a armadura e os acidentes. Pule as pausas e as pequenas notas de ornamento. Uma ligadura de prolongamento mantém o som e a tartaruga percorre a continuação sozinha. Use <code>1j</code> quando houver um novo ataque na mesma nota.</p>
-<p>Marque o pulso e cante a frase antes de clicar em <strong>Tocar meu percurso</strong>. A tartaruga percorre a parte que você já resolveu, com o ritmo da partitura. No início de A1, os dois Mis duram um pulso cada e o Sol dura dois. Continue contando durante as pausas.</p>
+<p>Marque o pulso e cante a frase antes de clicar em <strong>Tocar meu percurso</strong>. A tartaruga sobe e desce de acordo com as alturas e o círculo mostra a nota atual. No início de A1, os dois Mis duram um pulso cada e o Sol dura dois. Continue contando durante as pausas.</p>
 <p><strong>Recomeçar</strong> limpa a resposta. <strong>Próxima</strong> percorre os dias 1 a 70 da série A, depois os da B e por fim os da C. Trocar de trecho inicia outra resposta.</p>
 <h3>2. Transforme o que você leu</h3>
 <ol>
@@ -354,7 +355,7 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 <p>Uma tartaruga animada percorre o caminho entre as notas, tornando visível o contorno melódico. O aplicativo também preserva a grafia enarmônica, distinguindo, por exemplo, Ré sustenido de Mi bemol, mesmo que as duas notas produzam a mesma frequência no sistema temperado utilizado.</p>
 <p>O ambiente oferece diferentes padrões rítmicos, permitindo que uma mesma sequência de alturas seja experimentada com organizações temporais distintas. Dessa forma, o estudante pode investigar como o ritmo interfere na percepção de uma melodia, mesmo quando suas notas permanecem inalteradas.</p>
 <h3>Da leitura à autoria</h3>
-<p>No <strong>Desafio de leitura</strong>, a partitura oferece o ponto de partida. A coleção <em>Pílulas de Leitura Musical — Clave de sol</em> reúne 210 trechos em três séries de 70. O estudante vê a escrita musical e constrói, intervalo por intervalo, o percurso da tartaruga sobre as notas. A linha tracejada registra o caminho já descoberto.</p>
+<p>No <strong>Desafio de leitura</strong>, a partitura oferece o ponto de partida. A coleção <em>Pílulas de Leitura Musical — Clave de sol</em> reúne 210 trechos em três séries de 70. O estudante constrói o percurso intervalo por intervalo. A tartaruga acompanha a direção do movimento melódico. A linha tracejada une as cabeças das notas e permite conferir a distância escrita mesmo quando as hastes mudam de sentido.</p>
 <p>A leitura pede duas decisões diferentes. Contar os nomes das notas, incluindo as extremidades, permite identificar o número do intervalo. Para determinar sua qualidade, é preciso considerar também a armadura e os acidentes. De Mi a Sol e de Mi a Sol♯ há uma terça. Ao cantar e conferir os dois movimentos, a turma pode discutir por que uma é menor e a outra é maior.</p>
 <p>Quando uma resposta diverge da partitura, a tartaruga permanece na última nota correta. O professor pode pedir que o estudante aponte as duas notas envolvidas, antecipe o som e justifique o próximo comando. A revisão torna visível como o estudante pensou.</p>
 <p>Ao ouvir o percurso com as durações da partitura, a turma pode marcar a pulsação e acompanhar a relação entre cada ataque e sua posição no compasso. Peça que sustente com a voz uma nota ligada e depois cante dois ataques na mesma altura. Essa diferença ajuda a decidir quando escrever <code>1j</code>. Nos trechos marcados com <em>swing</em>, compare a duração das duas colcheias de cada par.</p>
@@ -995,10 +996,8 @@ loadSong('marcha');
 </script>
 <script src="instruments.js">
 </script>
-<script src="trechos-musicais/banco.js">
-</script>
-<script src="reading.js">
-</script>
+<script src="trechos-musicais/banco.js?v=2"></script>
+<script src="reading.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js">

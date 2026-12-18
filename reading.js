@@ -23,6 +23,29 @@ function readingTimeline(points, rhythm, last) {
  return {events,positions,seconds:end*unit};
 }
 
+// A edição das Pílulas tem 4,43 unidades do SVG por espaço do pentagrama.
+// O ponteiro acompanha a cabeça da nota sem cobrir a haste ou a quiáltera.
+function readingPositions(score) {
+ const space=4.43;
+ const points=score.points.map(([row,x,y,d,alt,tie,stem,top])=>{
+  const note={row,x,y:y+19*(row+1),letter:d%7,octave:Math.floor(d/7),alt,tie};
+  note.midi=midi(note);
+  const tip=note.y-Math.max(1.65,stem/10)*space;
+  note.runnerY=Math.min(tip-.5*space,top-1.7);
+  return note;
+ });
+ // Hastes em sentidos opostos ou unidas por uma barra podem esconder a
+ // direção da melodia. Preserve parte do desnível mesmo nesses casos.
+ function followPitch(p,q){
+  if(p.row!==q.row || p.y>q.y)return;
+  const rise=Math.min(space,(q.y-p.y)*.65);
+  p.runnerY=Math.min(p.runnerY,q.runnerY-rise);
+ }
+ for(let i=1;i<points.length;i++)followPitch(points[i],points[i-1]);
+ for(let i=points.length-2;i>=0;i--)followPitch(points[i],points[i+1]);
+ return points;
+}
+
 (() => {
 const bank = readingBank, days = bank.length / 3;
 const el=id=>document.getElementById(id), field=el('answerP'), paper=el('paper'), series=el('series'),day=el('day');
@@ -59,13 +82,13 @@ function paint(i,t=0){
   dots+='<circle cx="'+a.x+'" cy="'+a.y+'" r="1.55" fill="#c44e00" stroke="white" stroke-width=".5"/>'
  }
  if(t)path+='L'+x+' '+y;
- const ty=p.row?bank[index].split+36:17;
+ const ty=p.runnerY+(q.runnerY-p.runnerY)*t;
  el('trailP').innerHTML=`<g fill="none" stroke-dasharray="1.7 2.1" stroke-linecap="round"><path d="${path}" stroke="#fff8de" stroke-width="2.2"/><path d="${path}" stroke="#cc5700" stroke-width="1.2"/></g>${dots}
  <path d="M${x} ${ty}V${y-4}" stroke="#db6400" stroke-width=".65" stroke-dasharray="1 1.3"/>
- <path d="M${x-1.9} ${ty-1}h3.8l-1.9 2.6Z" fill="#db6400"/>
+ <path d="M${x-1.7} ${ty-1}h3.4l-1.7 2.3Z" fill="#db6400" stroke="white" stroke-width=".25"/>
  <circle cx="${x}" cy="${y}" r="3.9" fill="#f5d547" fill-opacity=".28" stroke="#e8871e" stroke-width="1"/>
  <circle cx="${x}" cy="${y}" r="1.55" stroke="white" stroke-width=".45" fill="#c44e00"/>`;
- el('runnerP').setAttribute('transform','translate('+(x+8.5)+' '+(ty-17)+') scale(-1 1)');
+ el('runnerP').setAttribute('transform','translate('+(x+7.5)+' '+(ty-15)+') scale(-1 1)');
  if(shown!==i){shown=i;follow(p)}
 }
 function position(){
@@ -146,15 +169,13 @@ function choose(i){
  const b=bank[index];series.value=b.id[0];day.value=b.id.slice(1);
  el('prevP').disabled=!index;el('nextP').disabled=index===bank.length-1;
  el('excerpt').textContent='Dia '+day.value+' · Exercício '+series.value+' · '+(index+1)+'/'+bank.length;
- points=b.points.map(([row,x,y,d,alt,tie])=>{
-  let n={row,x,y:y+19*(row+1),letter:d%7,octave:Math.floor(d/7),alt,tie};n.midi=midi(n);return n
- });
+ points=readingPositions(b);
  starts=points.map((p,k)=>p.tie?null:k).filter(k=>k!==null);
  expected=starts.slice(1).map((k,j)=>intervalBetween(points[starts[j]],points[k]));
  el('firstPitch').textContent=name(points[0]);
- paper.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239 ${b.h+38}" role="img" aria-label="Pílula ${b.id} em clave de sol">
+ paper.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5 239 ${b.h+43}" role="img" aria-label="Pílula ${b.id} em clave de sol">
  <image href="trechos-musicais/partituras/${b.id}.png" width="239" height="${b.h+38}"/>
- <g id="trailP"></g><image id="runnerP" width="17" height="17" href="tartaruga.png"/></svg>`;
+ <g id="trailP"></g><image id="runnerP" width="15" height="15" href="tartaruga.png"/></svg>`;
  paper.querySelector('image').addEventListener('error',()=>{
   if(bank[index]===b)message('A imagem da partitura não carregou. Reabra a página com a pasta trechos-musicais disponível.',true);
  });
