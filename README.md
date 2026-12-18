@@ -31,11 +31,12 @@ A coleção **Pílulas de Leitura Musical — Clave de sol** tem três séries d
 2. Digite um código e confirme com **espaço** ou **Enter**. Considere a direção, a distância entre os nomes das notas, a armadura e os acidentes.
 3. A cada acerto, a tartaruga avança e acompanha as subidas e descidas da melodia. Ela fica próxima à nota, deixando espaço para hastes, barras e sinais. O círculo indica a nota atual. Um erro mantém a última posição correta e seleciona o comando para substituição. Corrija-o e confirme de novo.
 4. Use **Tocar meu percurso** para escutar a parte já resolvida com o ritmo da partitura. A reprodução inclui a duração completa da última nota alcançada. Em telas estreitas, deslize a pauta horizontalmente.
-5. **Recomeçar** limpa a resposta da pílula. Trocar de trecho também inicia uma resposta nova. Alternar os modos preserva o trabalho de cada um enquanto a página estiver aberta. Recarregar a página reinicia a sessão.
+5. Ajuste **Andamento (BPM)** pelo campo numérico ou pela barra. O controle da leitura vai de 40 a 220 BPM e começa em 120. Você pode alterá-lo durante a reprodução, sem recomeçar o percurso. O valor permanece ao trocar de trecho e é independente da criação livre.
+6. Para guardar o percurso, use **Exportar resultado em PDF** a qualquer momento. **Recomeçar** limpa a resposta da pílula. Trocar de trecho também inicia uma resposta nova. Alternar os modos preserva o trabalho de cada um enquanto a página estiver aberta. Recarregar a página reinicia a sessão.
 
 As pausas e as pequenas notas de ornamento não exigem comandos. Uma nota ligada por prolongamento continua o som anterior e a tartaruga atravessa a ligadura automaticamente. Para um novo ataque na mesma nota, use `1j`.
 
-O percurso segue as durações do MusicXML, com semínima a 120 BPM, independentemente dos controles de ritmo e andamento da criação livre. A reprodução respeita pausas, pontos de aumento, quiálteras e ligaduras. Nos nove trechos marcados com *swing*, a primeira colcheia de cada par ocupa dois terços do pulso. As pequenas notas de ornamento não têm duração definida nos arquivos. Elas usam até um terço do tempo da nota principal, mantendo o próximo ataque no lugar.
+O pulso corresponde à semínima. A 60 BPM, cada nota e pausa dura o dobro do tempo que dura a 120 BPM. O percurso preserva as proporções do MusicXML, incluindo pontos de aumento, quiálteras e ligaduras. Nos nove trechos marcados com *swing*, a primeira colcheia de cada par ocupa dois terços do pulso. As pequenas notas de ornamento não têm duração definida nos arquivos. Elas usam até um terço do tempo da nota principal, mantendo o próximo ataque no lugar.
 
 ## Comandos de intervalos
 
@@ -132,7 +133,15 @@ Comandos completos são validados imediatamente; prefixos ainda em edição agua
 
 Alterar a armadura ou a nota inicial revalida o texto existente, permitindo corrigir a composição. A reprodução completa e o avanço por notas verificam a validade dos comandos antes de tocar.
 
-## Relatório em PDF
+## Registros em PDF
+
+### Desafio de leitura
+
+Abaixo dos intervalos, preencha o nome do aluno se desejar. Clique em **Exportar resultado em PDF** e selecione **Salvar como PDF** na impressão do navegador. É possível exportar antes da primeira resposta, durante a atividade ou depois da conclusão.
+
+O PDF mostra o trecho, a série, o dia, a data, o horário de São Paulo, a nota inicial, o instrumento, o andamento e o progresso. A partitura aparece inteira, com a tartaruga e o caminho identificado. A mensagem da atividade e os intervalos digitados incluem tentativas incorretas e comandos em edição. Se a reprodução estiver em andamento, ela para para mostrar todo o percurso já resolvido. Exportar preserva a resposta.
+
+### Criação livre
 
 Na **Criação livre**, abaixo da caixa de intervalos, preencha **Nome do aluno**, clique em **Gerar relatório em PDF** e selecione **Salvar como PDF** na janela de impressão do navegador. O relatório não inclui os comandos nem o progresso nas pílulas.
 
@@ -155,7 +164,7 @@ Uma atividade em dupla para aproximar leitura e composição está disponível e
 1. Na série A, dia 1, cante as três primeiras notas, **Mi4 – Mi4 – Sol4**. Confirme `1j` e depois `a3me`. Use **Tocar meu percurso** e confira se cada Mi dura um pulso e o Sol dura dois. Peça à dupla que antecipe a nota seguinte antes de digitar.
 2. Em **Criação livre**, desligue a restrição pela armadura, escolha **Mi4** e substitua a demonstração por `1j a3me`. Troque o segundo intervalo por `a3ma`. Como explicar o Sol♯4?
 3. Mantenha os intervalos e altere somente o timbre. Depois, experimente outro ritmo. Conversem sobre o que mudou e o que permaneceu.
-4. Peça a cada dupla que crie um final e explique uma revisão. Para acompanhar a leitura, registre separadamente a série, o dia e o raciocínio usado para corrigir um intervalo.
+4. Na leitura, exporte uma tentativa parcial, diminua o andamento e ouça novamente. Depois da revisão, salve outro PDF. Peça à dupla que compare os dois percursos e explique o que mudou.
 
 ## Fundamentação pedagógica
 

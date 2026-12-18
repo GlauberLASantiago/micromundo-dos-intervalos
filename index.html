@@ -108,6 +108,15 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 #lesson .scroll-tip{display:none}
 #noticeP{overflow-wrap:anywhere}
 #lesson #readingHelp{line-height:1.65}
+.tempo-reading{margin:16px 0 0}
+.tempo-reading label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}
+#tempoP{width:78px;padding:7px 9px}
+#tempoSliderP{display:block;accent-color:#a9560c;margin:8px 0 0;padding:0}
+.reading-export{display:flex;gap:12px;align-items:end;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.reading-export label{font-size:13px;font-weight:600;flex:1 1 210px;min-width:0}
+.reading-export input{display:block;margin-top:5px}
+.reading-export button{min-height:40px}
+.print-reading{display:none}
 #guides{display:grid;gap:12px;max-width:1250px;margin:auto;padding:0 20px 20px}
 #guides details{max-width:100%}
 .pedagogy-content{max-width:82ch;margin:1em auto}
@@ -120,12 +129,40 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
  #guides{padding-inline:12px}
 }
 @media(max-width:580px){
+ .reading-export button{width:100%}
  #lesson .scroll-tip{display:block;margin:4px 0 0}
  .editor-layout{grid-template-columns:minmax(0,1fr)}
  .editor-layout .buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
  main,#lesson{grid-template-columns:minmax(0,1fr)}
  .viewport,.card,.field,.two>*{min-width:0}
  .chart{height:auto;aspect-ratio:900/480}
+}
+@media print{
+ @page{size:A4 portrait;margin:14mm}
+ body.reading{background:white;color:#392612;min-height:auto;font:11pt/1.4 Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.reading>header,body.reading>footer,body.reading>#modeP,body.reading>#guides,
+ #lesson aside,#lesson .hint,#entryP,.reading-export,#lesson .answer-title{display:none!important}
+ body.reading #lesson{display:block;padding:0;margin:0;max-width:none}
+ #lesson .print-reading{display:block}
+ #lesson .card{background:white;box-shadow:none;backdrop-filter:none;padding:4mm!important;border:1px solid #d6c9b8;border-radius:3mm}
+ #lesson h2,#lesson h3,#lesson span{font-family:Arial,sans-serif}
+ #lesson h2,#lesson h3{font-size:12pt;margin:0}
+ #readingHeaderP{margin-bottom:5mm}
+ #readingHeaderP .brand{display:flex;justify-content:space-between;align-items:center;gap:2mm;color:#795020;font-size:10pt}
+ #readingHeaderP h2{font-size:21pt;margin:2mm 0 0}
+ #readingHeaderP p{margin:0 0 3mm;font-size:11pt}
+ #readingHeaderP .summary{background:#fff6df;border-left:1.2mm solid #e8871e;padding:3mm 4mm;font-size:10pt;overflow-wrap:anywhere}
+ #readingHeaderP .summary div:not(:empty){margin-bottom:1mm}
+ #readingHeaderP .summary strong{display:block;color:#783f04;font-size:11pt}
+ #lesson .readingRow{display:flex;justify-content:space-between;align-items:center;border-color:#dacdbc;padding-bottom:2mm}
+ #lesson #paper{overflow:visible}
+ #lesson #paper svg{display:block;min-width:0;max-width:none;width:100%;height:auto}
+ #lesson .legend{font-size:9pt}
+ #noticeP{font-size:10pt;padding:2mm 3mm}
+ #lesson .answer-card{margin-top:4mm!important}
+ #answerPrintP{margin:2mm 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.5 Consolas,monospace}
+ #lesson .sourceP{background:white;color:#5b493a;text-align:left;font:8pt/1.4 Arial,sans-serif;margin-top:4mm;padding:0}
+ #lesson .sourceP a{color:#783f04}
 }
 </style>
 </head>
@@ -274,6 +311,11 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 </div>
 <button id="listenP" class="neutral">Ouvir nota inicial</button>
 </div>
+<div class="tempo-reading">
+<label for="tempoP">Andamento (BPM)<input type="number" id="tempoP" min="40" max="220" value="120" inputmode="numeric"></label>
+<input type="range" id="tempoSliderP" aria-label="Ajustar andamento da leitura em BPM" min="40" max="220" value="120">
+<div class="hint">Para estudar mais devagar, experimente 60 BPM. O ritmo escrito é mantido.</div>
+</div>
 <hr>
 <strong id="progressP"></strong><progress id="barP" aria-label="Intervalos identificados"></progress>
 <details id="readingHelp">
@@ -282,10 +324,21 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 <p>Comece na nota indicada. Para ir à seguinte, escreva <b>a</b> para subir ou <b>d</b> para descer, o número e a qualidade. Por exemplo, <code>d3me</code> desce uma terça menor.</p>
 <p>Use <b>ma</b> para maior, <b>me</b> para menor, <b>j</b> para justo, <b>aum</b> para aumentado e <b>dim</b> para diminuto. Para repetir uma nota, use <code>1j</code>.</p>
 <p>Confirme com espaço ou Enter. Considere a armadura e os acidentes. Pausas, pequenas notas de ornamento e prolongamentos por ligadura entram na reprodução automaticamente.</p>
+<p>Ajuste o andamento antes de tocar ou durante o percurso. Você pode exportar o resultado em PDF a qualquer momento, mesmo com a resposta incompleta.</p>
 <p>Ao trocar de trecho, você começa um novo percurso. Veja o tutorial abaixo para praticar com um exemplo.</p>
 </details>
 </aside>
 <div style="min-width:0">
+<div id="readingHeaderP" class="print-reading">
+<div class="brand"><strong>Tartaruga Musical · Micromundo dos intervalos</strong><span id="datePrintP"></span></div>
+<h2>Desafio de leitura · <span id="excerptPrintP"></span></h2>
+<p>Pílulas de Leitura Musical · Clave de sol</p>
+<div class="summary">
+<div id="studentPrintP"></div>
+<div id="settingsPrintP"></div>
+<strong id="progressPrintP"></strong>
+</div>
+</div>
 <section class="card" style="background:white">
 <div class="readingRow">
 <h2>Percurso na partitura</h2><span id="excerpt"></span>
@@ -297,9 +350,13 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 <div id="noticeP" role="status">
 </div>
 </section>
-<section class="card" style="margin-top:14px">
-<h2><label for="answerP">Escreva os intervalos</label>
+<section class="card answer-card" style="margin-top:14px">
+<h2 class="answer-title"><label for="answerP">Escreva os intervalos</label>
 </h2>
+<div class="print-reading">
+<h3>Intervalos digitados</h3>
+<div id="answerPrintP"></div>
+</div>
 <div id="entryP">
 <textarea id="answerP" enterkeyhint="enter" autocorrect="off" rows="3" wrap="soft" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Digite um intervalo e pressione espaço">
 </textarea>
@@ -308,9 +365,16 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 <button class="neutral" id="resetP">Recomeçar</button>
 </div>
 </div>
-<div class="hint">Confirme cada intervalo com espaço ou Enter. O percurso segue o ritmo da partitura, com semínima a 120 BPM.</div>
+<div class="hint">Confirme cada intervalo com espaço ou Enter. O percurso segue o ritmo da partitura no andamento escolhido.</div>
+<div class="reading-export">
+<label for="studentP">Nome do aluno (opcional)<input type="text" id="studentP" maxlength="160" autocomplete="name" placeholder="Nome para o PDF"></label>
+<button class="soft" id="exportP" type="button">Exportar resultado em PDF</button>
+</div>
+<div class="hint">Você pode registrar um percurso parcial ou completo. Na janela de impressão, escolha Salvar como PDF.</div>
 </section>
-<div class="sourceP">Pílulas de Leitura Musical · Glauber Santiago · Editoração de Larissa Amurov Korsokovas · SEaD/UFSCar, 2015</div>
+<div class="sourceP">Pílulas de Leitura Musical · Glauber Santiago · Editoração de Larissa Amurov Korsokovas · SEaD/UFSCar, 2015
+<a class="print-reading" href="https://glauberlasantiago.github.io/micromundo-dos-intervalos/">https://glauberlasantiago.github.io/micromundo-dos-intervalos/</a>
+</div>
 </div>
 </div>
 <div id="guides">
@@ -328,6 +392,8 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 </ol>
 <p>Na leitura, considere a armadura e os acidentes. Pule as pausas e as pequenas notas de ornamento. Uma ligadura de prolongamento mantém o som e a tartaruga percorre a continuação sozinha. Use <code>1j</code> quando houver um novo ataque na mesma nota.</p>
 <p>Marque o pulso e cante a frase antes de clicar em <strong>Tocar meu percurso</strong>. A tartaruga sobe e desce de acordo com as alturas e o círculo mostra a nota atual. No início de A1, os dois Mis duram um pulso cada e o Sol dura dois. Continue contando durante as pausas.</p>
+<p>Experimente <strong>Andamento (BPM)</strong> em 60 e depois em 120. Cada Mi dura um segundo na primeira escuta e meio segundo na segunda. Nas duas, o Sol dura o dobro de cada Mi. Use a barra ou digite um valor entre 40 e 220, inclusive enquanto ouve o percurso.</p>
+<p>Para guardar uma tentativa, clique em <strong>Exportar resultado em PDF</strong> e escolha <strong>Salvar como PDF</strong>. O nome é opcional. O registro mostra o trecho, o andamento, o progresso, a partitura com o percurso e os intervalos digitados. Você pode continuar de onde parou.</p>
 <p><strong>Recomeçar</strong> limpa a resposta. <strong>Próxima</strong> percorre os dias 1 a 70 da série A, depois os da B e por fim os da C. Trocar de trecho inicia outra resposta.</p>
 <h3>2. Transforme o que você leu</h3>
 <ol>
@@ -367,7 +433,8 @@ footer a{color:#F5D547;text-decoration:none;font-weight:600}footer a:hover{text-
 <p>Outra possibilidade é a realização de <strong>missões musicais</strong>. O estudante pode, por exemplo, receber o desafio de construir uma melodia com determinado número de notas, retornar à nota inicial, elaborar uma escala ou construir acordes com diferentes estruturas.</p>
 <p>Há ainda a possibilidade de ativar restrições relacionadas às armaduras de clave. Nesse caso, o ambiente verifica se as notas produzidas pertencem à coleção diatônica selecionada. Quando uma operação não atende às condições estabelecidas, o aplicativo apresenta uma indicação visual e um sinal sonoro de erro.</p>
 <p>O estudante pode então reconsiderar suas escolhas e experimentar outras soluções.</p>
-<p>O relatório em PDF da criação livre registra o gráfico e as condições da atividade. Para acompanhar a leitura, o docente pode anotar a série, o dia e a explicação que a dupla deu para um intervalo. Completar uma pílula informa quais comandos foram aceitos. Cantar a frase e justificar uma correção trazem outras evidências de compreensão.</p>
+<p>Na leitura, o professor pode propor duas escutas da mesma frase em andamentos diferentes e pedir que a turma identifique quais relações de duração permanecem. Diminuir o andamento dá tempo para antecipar o próximo som e conferir uma ligadura ou pausa.</p>
+<p>O PDF da leitura permite comparar uma tentativa parcial com a versão revisada. Peça à dupla que aponte na partitura o trecho que motivou uma correção e explique a mudança nos comandos. Na criação livre, o relatório registra o gráfico e as condições da atividade.</p>
 <h3>Por que chamar esse ambiente de micromundo?</h3>
 <p>O conceito de <strong>micromundo</strong> está associado à obra de Seymour Papert, especialmente ao livro <em>Mindstorms: Children, Computers, and Powerful Ideas</em> (1980).</p>
 <p>De maneira simplificada, um micromundo pode ser compreendido como um ambiente que apresenta um universo delimitado de objetos, relações e regras, permitindo que o aprendiz explore seu funcionamento por meio de ações e experimentações.</p>
@@ -998,7 +1065,7 @@ loadSong('marcha');
 <script src="instruments.js">
 </script>
 <script src="trechos-musicais/banco.js?v=2"></script>
-<script src="reading.js?v=2"></script>
+<script src="reading.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js">
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js">

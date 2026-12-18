@@ -1,7 +1,7 @@
 // O áudio tem um ataque por nota, mas o desenho também inclui cada continuação
 // ligada. As pausas já estão nos inícios absolutos extraídos do MusicXML.
-function readingTimeline(points, rhythm, last) {
- const unit = 60 / rhythm.bpm / 24;
+function readingTimeline(points, rhythm, last, bpm=rhythm.bpm) {
+ const unit = 60 / bpm / 24;
  const events = [], positions = [];
  for(let i=0;i<=last;i++){
   const [start, duration, ...graces] = rhythm.events[i];
@@ -13,14 +13,34 @@ function readingTimeline(points, rhythm, last) {
   }
   // As pequenas notas não têm duração própria no XML. Elas ocupam no
   // máximo um terço da figura seguinte, sem atrasar o resto do compasso.
-  const graceLength = graces.length ? Math.min(.055,length/3/graces.length) : 0;
+  const graceLength = graces.length ? Math.min(.055*rhythm.bpm/bpm,length/3/graces.length) : 0;
   graces.forEach((midi,j)=>events.push({midi,at:at+j*graceLength,duration:graceLength}));
   const delay = graceLength*graces.length;
   events.push({midi:points[i].midi,at:at+delay,duration:length-delay});
  }
  const [start, duration] = rhythm.events[last];
  const end = last===points.length-1 ? rhythm.total : start + duration;
- return {events,positions,seconds:end*unit};
+ return {events,positions,seconds:end*unit,bpm};
+}
+
+// Os ataques já enviados à Web Audio API mantêm seu horário. A mudança
+// passa a valer no primeiro ataque ainda livre, para o som e para a tartaruga.
+function changeReadingTempo(timeline, next, bpm) {
+ const {events,positions}=timeline;
+ if(bpm===timeline.bpm || next>=events.length)return;
+ const anchor=events[next].at, ratio=timeline.bpm/bpm;
+ const scale=time=>anchor+(time-anchor)*ratio;
+ for(let i=next;i<events.length;i++){
+  events[i].at=scale(events[i].at);
+  events[i].duration*=ratio;
+ }
+ for(const p of positions){
+  const end=p.at+p.length;
+  if(p.at>=anchor)p.at=scale(p.at);
+  if(end>anchor)p.length=scale(end)-p.at;
+ }
+ timeline.seconds=scale(timeline.seconds);
+ timeline.bpm=bpm;
 }
 
 // A edição das Pílulas tem 4,43 unidades do SVG por espaço do pentagrama.
@@ -50,15 +70,27 @@ function readingPositions(score) {
 const bank = readingBank, days = bank.length / 3;
 const el=id=>document.getElementById(id), field=el('answerP'), paper=el('paper'), series=el('series'),day=el('day');
 const free=document.querySelector('main'), lesson=el('lesson'), play=el('playP');
+const tempoField=el('tempoP'), tempoSlider=el('tempoSliderP');
+function readingTempo(){
+ return Number(tempoSlider.value)||120;
+}
+tempoSlider.addEventListener('input',()=>{tempoField.value=tempoSlider.value});
+tempoField.addEventListener('input',()=>{
+ if(tempoField.value && tempoField.validity.valid)tempoSlider.value=tempoField.value;
+});
+tempoField.addEventListener('change',()=>{
+ if(tempoField.value)tempoSlider.value=String(Math.round(Number(tempoField.value)));
+ tempoField.value=tempoSlider.value;
+});
 let index=0,points,starts,expected,done=0,frame=0,replaying=false,shown=0,walkId=0;
 let timer;
 for(let d=1;d<=days;d++)day.add(new Option('Dia '+d,d));
 function message(s,bad=false){el('noticeP').className=bad?'bad':'';el('noticeP').textContent=s}
 function sound(i){
- const {events,bpm}=bank[index].rhythm;
+ const {events}=bank[index].rhythm;
  let ticks=events[i][1];
  for(let j=i+1;points[j]?.tie;j++)ticks+=events[j][1];
- tone(points[i].midi,ticks*tempo()/(24*bpm),false)
+ tone(points[i].midi,ticks*tempo()/(24*readingTempo()),false)
 }
 function halt(silence=true){
  walkId++;
@@ -101,7 +133,8 @@ function position(){
 async function replay(){
  const id=walkId;
  const last=endOf(done);
- const {events,positions,seconds}=readingTimeline(points,bank[index].rhythm,last);
+ const timeline=readingTimeline(points,bank[index].rhythm,last,readingTempo());
+ const {events,positions}=timeline;
  replaying=true;
  play.textContent='Parar';
  const ready=await prepareSound(events.map(e=>e.midi));
@@ -113,6 +146,7 @@ async function replay(){
  // instrumento durante o percurso sem depender da frequência da animação.
  function schedule(){
   if(id!==walkId)return;
+  changeReadingTempo(timeline,next,readingTempo());
   const horizon=ctx.currentTime+.35;
   while(next<events.length && origin+events[next].at<=horizon){
    const {midi,at,duration}=events[next++];
@@ -125,7 +159,7 @@ async function replay(){
  function animate(){
   if(id!==walkId)return;
   const time=ctx.currentTime-origin;
-  if(time>=seconds){paint(last);halt(false);return}
+  if(time>=timeline.seconds){paint(last);halt(false);return}
   while(current<last && positions[current+1].at<=time)current++;
   const p=positions[current], q=positions[current+1];
   let fraction=0;
@@ -203,6 +237,25 @@ field.addEventListener('keydown',e=>{
 field.addEventListener('input',check);
 el('listenP').onclick=()=>{halt();paint(endOf(done));sound(0)};
 el('resetP').onclick=()=>{reset();field.focus()};
+function prepareReadingPrint(){
+ if(lesson.hidden || !points)return;
+ // Imprima o percurso identificado inteiro, mesmo se a animação estiver em curso.
+ halt();
+ paint(endOf(done));
+ const student=el('studentP').value.trim();
+ const instrument=el('instrument').selectedOptions[0]?.textContent.replace(/^\d+ · /,'') || '';
+ el('excerptPrintP').textContent=bank[index].id;
+ el('datePrintP').textContent=new Intl.DateTimeFormat('pt-BR',{
+  dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'
+ }).format(new Date());
+ el('studentPrintP').textContent=student?'Aluno: '+student:'';
+ el('settingsPrintP').textContent='Nota inicial: '+el('firstPitch').textContent+
+   ' · Andamento: '+readingTempo()+' BPM · Instrumento: '+instrument;
+ el('progressPrintP').textContent=el('progressP').textContent;
+ el('answerPrintP').textContent=field.value.trim() ? field.value : 'Nenhum intervalo digitado.';
+}
+window.addEventListener('beforeprint',prepareReadingPrint);
+el('exportP').onclick=()=>window.print();
 play.onclick=()=>{
  const wasPlaying=replaying;
  halt();
